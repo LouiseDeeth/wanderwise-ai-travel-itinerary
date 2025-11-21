@@ -1,10 +1,10 @@
 [![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=21774290)
 # AIAP Final Project
 
-**Title:** Items Application Manager  
-**Name:** Patrick Murphy  
-**Student ID:** G00123456  
-**Link to Screencast:** [http://www.youtube.com/watch?v=mSX3OyW9Rao](https://www.youtube.com/watch?v=mSX3OyW9Rao)
+**Title:** Travel Itinerary Builder 
+**Name:** Louise Deeth 
+**Student ID:** G00424657  
+**Link to Screencast:** (Insert link)
 
 ## 📚 Documentation
 
@@ -12,55 +12,51 @@
 
 ## Application Function
 
-Discuss what the application does. Add a screenshot image of the application in use. 
+**Travel Itinerary Builder**
+
+This application generates personalized travel plans using AI. Key features include:
+- **AI-generated personalised travel plans**: Custom itineraries based on your interests.
+- **Budget-friendly recommendations**: Suggestions that fit your budget.
+- **RAG (Retrieval-Augmented Generation)**: Suggestions based on travel preferences and local data.
+- **MCP (Model Context Protocol)**: Connects to travel, weather, and booking APIs for real-time information.
 
 ## Running the Application
 
-Provide step by step instructions on how to run your application. Are there any prerequisite software required?
+Follow these steps to run the application locally.
 
-### Backend Setup (Python - REQUIRED)
-```bash
-# Example Python backend setup
-1. Create and activate virtual environment
-   python -m venv venv
-   source venv/bin/activate  # On Windows: venv\Scripts\activate
+### Prerequisites
+- Python 3.8+
+- Node.js and npm
 
-2. Install Python dependencies
+### Backend Setup (Python)
+1. Navigate to the backend directory:
+   ```bash
+   cd backend
+   ```
+2. Install Python dependencies:
+   ```bash
    pip install -r requirements.txt
+   ```
+3. Run the backend server:
+   ```bash
+   uvicorn main:app --reload
+   ```
+   The backend will be available at `http://localhost:8000`.
 
-3. Set up environment variables (create .env file)
-   # Add your API keys, database URLs, etc.
-
-4. Run the backend server
-   python app.py  # or uvicorn main:app --reload for FastAPI
-```
-
-### Frontend Setup (if applicable)
-```bash
-# Example for React frontend
-1. Navigate to frontend directory
+### Frontend Setup (React)
+1. Navigate to the frontend directory:
+   ```bash
    cd frontend
-
-2. Install dependencies
+   ```
+2. Install dependencies:
+   ```bash
    npm install
-
-3. Run the development server
-   npm start
-```
-
-### Alternative: All-in-One Python Setup (Streamlit/Gradio/Flask)
-```bash
-# If using Streamlit or Gradio
-1. Create and activate virtual environment
-   python -m venv venv
-   source venv/bin/activate
-
-2. Install dependencies
-   pip install -r requirements.txt
-
-3. Run the application
-   streamlit run app.py  # or: gradio app.py
-```
+   ```
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+   The frontend will be available at `http://localhost:5173`.
 
 ## Minimum Project Requirements
 

@@ -1,35 +1,149 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [formData, setFormData] = useState({
+    destination: '',
+    duration_days: 3,
+    budget: 'medium',
+    interests: '',
+    travel_style: 'relaxed'
+  })
+  const [itinerary, setItinerary] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState(null)
+
+  const handleChange = (e) => {
+    const { name, value } = e.target
+    setFormData(prev => ({ ...prev, [name]: value }))
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    setLoading(true)
+    setError(null)
+    setItinerary(null)
+
+    try {
+      const response = await fetch('/api/generate-itinerary', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          interests: formData.interests.split(',').map(i => i.trim()),
+          duration_days: parseInt(formData.duration_days)
+        }),
+      })
+
+      if (!response.ok) {
+        throw new Error('Failed to generate itinerary')
+      }
+
+      const data = await response.json()
+      setItinerary(data)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
+    <div className="container">
+      <h1>Travel Itinerary Builder</h1>
+      
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>Destination:</label>
+            <input
+              type="text"
+              name="destination"
+              value={formData.destination}
+              onChange={handleChange}
+              required
+              placeholder="e.g., Paris, Tokyo"
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Duration (days):</label>
+            <input
+              type="number"
+              name="duration_days"
+              value={formData.duration_days}
+              onChange={handleChange}
+              min="1"
+              max="14"
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Budget:</label>
+            <select name="budget" value={formData.budget} onChange={handleChange}>
+              <option value="low">Low (Budget-friendly)</option>
+              <option value="medium">Medium (Standard)</option>
+              <option value="high">High (Luxury)</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label>Interests (comma separated):</label>
+            <input
+              type="text"
+              name="interests"
+              value={formData.interests}
+              onChange={handleChange}
+              placeholder="e.g., food, history, nature"
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Travel Style:</label>
+            <select name="travel_style" value={formData.travel_style} onChange={handleChange}>
+              <option value="relaxed">Relaxed</option>
+              <option value="packed">Packed</option>
+              <option value="balanced">Balanced</option>
+            </select>
+          </div>
+
+          <button type="submit" disabled={loading}>
+            {loading ? 'Generating...' : 'Generate Itinerary'}
+          </button>
+        </form>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+
+      {error && <div className="error">{error}</div>}
+
+      {itinerary && (
+        <div className="result">
+          <h2>{itinerary.trip_title}</h2>
+          <p><strong>Total Estimated Cost:</strong> {itinerary.total_estimated_cost}</p>
+          
+          <div className="days">
+            {itinerary.days.map((day) => (
+              <div key={day.day_number} className="day-card">
+                <h3>Day {day.day_number}</h3>
+                <ul>
+                  {day.activities.map((activity, idx) => (
+                    <li key={idx}>
+                      <strong>{activity.time}</strong>: {activity.description} 
+                      <br />
+                      <small>📍 {activity.location} | 💰 {activity.estimated_cost}</small>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
   )
 }
 
 export default App
+

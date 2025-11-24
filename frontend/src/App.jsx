@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { supabase } from './supabaseClient'
+import Auth from './Auth'
 import './App.css'
 
 function App() {
+  const [session, setSession] = useState(null)
   const [formData, setFormData] = useState({
     destination: '',
     duration_days: 3,
@@ -13,9 +16,37 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session)
+    })
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session)
+    })
+
+    return () => subscription.unsubscribe()
+  }, [])
+
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
+  }
+
+  const handleSignOut = async () => {
+    await supabase.auth.signOut()
+    setItinerary(null)
+  }
+
+  if (!session) {
+    return (
+      <div className="container">
+        <h1>Travel Itinerary Builder</h1>
+        <Auth />
+      </div>
+    )
   }
 
   const handleSubmit = async (e) => {
@@ -53,7 +84,10 @@ function App() {
 
   return (
     <div className="container">
-      <h1>Travel Itinerary Builder</h1>
+      <div className="header">
+        <h1>Travel Itinerary Builder</h1>
+        <button onClick={handleSignOut} className="sign-out-btn">Sign Out</button>
+      </div>
       
       <div className="card">
         <form onSubmit={handleSubmit}>

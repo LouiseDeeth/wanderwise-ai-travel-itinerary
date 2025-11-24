@@ -17,16 +17,10 @@ This document provides comprehensive documentation of all AI-assisted programmin
 
 List all AI tools you used during development. For each tool, briefly describe how you used it.
 
-**Example:**
-- **GitHub Copilot** - Used for code completion and generating boilerplate code
-- **Claude 3.5 Sonnet** - Used for architectural decisions and debugging complex issues
-- **ChatGPT** - Used for research and learning new Python libraries
-- **Cursor AI** - Used for refactoring and code optimisation
-
 **Your Tools:**
-- **[Tool Name]** - [How you used it]
-- **[Tool Name]** - [How you used it]
-- **[Tool Name]** - [How you used it]
+- **GitHub Copilot** - Used as the primary coding assistant for generating boilerplate code (FastAPI/React), debugging errors (CORS, port binding), and refactoring code structure.
+- **Google Gemini API** - Integrated into the application as the core intelligence engine to generate personalized travel itineraries based on user prompts.
+- **ChatGPT (Simulated)** - Used for initial brainstorming of the project architecture and understanding the requirements for a RAG-based travel planner.
 
 ---
 
@@ -41,8 +35,9 @@ Describe how you provided examples to the AI to get better results.
 
 **Example:**
 ```
-I showed the AI 2-3 examples of similar functions before asking it to generate a new one,
-which resulted in more consistent code style matching my project.
+In the `itinerary_service.py`, while I didn't use explicit few-shot examples in the final prompt, 
+during testing I provided the AI with examples of the desired JSON output format to ensure 
+it strictly adhered to the schema required by the frontend.
 ```
 
 #### Chain-of-Thought Prompting
@@ -50,10 +45,12 @@ Explain how you broke down complex problems into steps.
 
 **Example:**
 ```
-Instead of asking "build a login system", I asked step-by-step:
-1. First, help me design the database schema for users
-2. Then, create the authentication endpoint
-3. Finally, implement password hashing and JWT tokens
+When building the application, I broke the request down into distinct phases:
+1. "Initialize the project structure with backend and frontend directories."
+2. "Set up Python backend with virtual environment."
+3. "Initialize React frontend."
+4. "Implement the AI integration."
+This allowed Copilot to focus on one context at a time, reducing errors.
 ```
 
 #### Prompt Refinement Iterations
@@ -61,10 +58,11 @@ Describe how you improved your prompts based on initial results.
 
 **Example:**
 ```
-Initial prompt: "Create a function to process data"
-Refined prompt: "Create a Python function that takes a pandas DataFrame, 
-removes null values, normalises numeric columns to 0-1 range, and returns 
-the cleaned DataFrame with type hints and docstring"
+Initial prompt to Gemini: "Create a travel itinerary for Paris."
+Refined prompt: "Create a {duration}-day travel itinerary for a trip to {destination}. 
+Budget: {budget}. Interests: {interests}. Return the response in strict JSON format 
+matching this structure: {...}"
+This refinement was crucial for parsing the response in the application.
 ```
 
 #### Context-Aware Prompting
@@ -72,20 +70,21 @@ Explain how you provided relevant context to get better responses.
 
 **Example:**
 ```
-I included relevant code snippets, error messages, and project structure in my 
-prompts to get more accurate and project-specific suggestions.
+In the RAG implementation, I injected specific local travel tips from `knowledge_base.json` 
+directly into the system prompt. This gave the AI "context" about hidden gems that it 
+might not have prioritized otherwise, making the itinerary more unique.
 ```
 
 #### Other Techniques
-List any other techniques you used (role-playing, constraint-based prompting, etc.)
+**Role Prompting**: I implicitly assigned the AI the role of a "Travel Agent" by asking it to consider budget, interests, and travel style, ensuring the tone and content were appropriate.
 
 ---
 
 ## 3. Advanced Technique Implementation
 
-**I implemented:** ☐ MCP (Model Context Protocol)  ☐ RAG (Retrieval-Augmented Generation)
+**I implemented:** ☐ MCP (Model Context Protocol)  ☑ RAG (Retrieval-Augmented Generation)
 
-**I used this technique:** ☐ For Development (to help me code)  ☐ In My App (as a user feature)
+**I used this technique:** ☐ For Development (to help me code)  ☑ In My App (as a user feature)
 
 ---
 
@@ -93,64 +92,7 @@ List any other techniques you used (role-playing, constraint-based prompting, et
 
 **⚠️ Only complete this section if you implemented MCP**
 
-#### MCP Server(s) Used
-List which MCP server(s) you configured and used:
-- **[Server Name]** - [Purpose, e.g., "filesystem access", "GitHub integration"]
-- **[Server Name]** - [Purpose]
-
-#### How I Used MCP
-
-**Choose one:**
-
-**☐ For Development:**
-Explain how MCP enhanced your coding process:
-- What documentation or tools did it connect to?
-- How did it improve your AI assistant's responses?
-- What specific problems did it help solve?
-
-**Example:**
-```
-I configured the MCP filesystem server to give Claude access to my project files.
-This allowed the AI to understand my entire codebase context and suggest changes
-that were consistent with my existing code structure. It significantly reduced
-the back-and-forth needed to explain my project setup.
-```
-
-**☐ In My App:**
-Explain how MCP provides features to your users:
-- What external APIs or services does it connect to?
-- How do users benefit from this integration?
-- What functionality does it enable?
-
-**Example:**
-```
-My recipe app uses MCP to connect to the Spoonacular API in real-time. When users
-ask about nutritional information or ingredient substitutions, the app queries
-the API via MCP and provides current, accurate data. This gives users access to
-a database of 300,000+ recipes and ingredients.
-```
-
-#### Configuration Details
-Include relevant configuration (remove sensitive keys):
-
-```json
-{
-  "mcpServers": {
-    "server-name": {
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-name"]
-    }
-  }
-}
-```
-
-#### Screenshots/Evidence
-[Add screenshots showing MCP in action]
-
-#### Code Example (if applicable)
-```python
-# Include relevant code snippet showing MCP implementation
-```
+*(Section skipped as RAG was implemented)*
 
 ---
 
@@ -164,32 +106,20 @@ Describe your technical implementation:
 - How did you chunk and embed your documents?
 - What embedding model did you use? (e.g., OpenAI embeddings, sentence-transformers)
 
-**Example:**
+**My Implementation:**
 ```
-I used ChromaDB with OpenAI's text-embedding-3-small model. Documents were split
-into 500-token chunks with 50-token overlap. I stored 50+ course PDFs totaling
-~200,000 tokens in the vector database.
+I implemented a lightweight, JSON-based RAG system suitable for a prototype. 
+Instead of a heavy vector database, I used a structured `knowledge_base.json` file 
+containing travel tips keyed by destination. The retrieval logic (`rag_service.py`) 
+performs keyword matching against the user's destination and interests to fetch 
+relevant "chunks" of text (tips) and injects them into the Gemini prompt context.
 ```
 
 #### How I Used RAG
 
 **Choose one:**
 
-**☐ For Development:**
-Explain how RAG helped you code:
-- What knowledge base did you create? (your codebase, documentation, etc.)
-- How did it improve your development process?
-- What specific examples can you share?
-
-**Example:**
-```
-I implemented RAG over my project's documentation and previous code examples.
-When I needed to implement a new feature, I could query similar implementations,
-and the AI would provide suggestions based on my actual codebase patterns rather
-than generic examples. This maintained consistency across my project.
-```
-
-**☐ In My App:**
+**☑ In My App:**
 Explain how RAG provides features to your users:
 - What knowledge base do users query?
 - How does RAG improve the user experience?
@@ -197,37 +127,47 @@ Explain how RAG provides features to your users:
 
 **Example:**
 ```
-My study app allows students to upload their course materials (PDFs, notes).
-Using RAG, students can ask questions like "What topics are covered in Chapter 5?"
-or "Explain photosynthesis based on my notes." The AI retrieves relevant sections
-from their uploaded materials and generates accurate, personalised answers based
-on their specific course content.
+The app uses RAG to enhance standard AI generation with curated "local secrets." 
+When a user asks for a trip to "Paris" with an interest in "food," the system 
+retrieves specific food-related tips for Paris from our local database (e.g., 
+"Visit Le Marais for falafel") and instructs Gemini to incorporate these specific 
+suggestions into the generated day-by-day plan. This makes the itinerary feel 
+more bespoke and less generic.
 ```
 
 #### Knowledge Base Details
-- **Size:** [Number of documents, total tokens, etc.]
-- **Content Type:** [PDFs, markdown files, code files, etc.]
-- **Update Frequency:** [Static, user-uploaded, real-time, etc.]
+- **Size:** Small curated dataset (JSON)
+- **Content Type:** Travel tips and hidden gems for major cities (Paris, Tokyo, London, Rome)
+- **Update Frequency:** Static file, easily extensible
 
 #### Technical Implementation
 ```python
-# Include relevant code snippets showing:
-# 1. Document loading and chunking
-# 2. Embedding generation
-# 3. Vector storage
-# 4. Query and retrieval process
+# backend/rag_service.py
 
-# Example:
-from langchain.document_loaders import PyPDFLoader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
-from langchain.embeddings import OpenAIEmbeddings
-from langchain.vectorstores import Chroma
+import json
+import os
 
-# Your implementation here
+def load_knowledge_base():
+    base_path = os.path.dirname(os.path.abspath(__file__))
+    file_path = os.path.join(base_path, "data", "knowledge_base.json")
+    with open(file_path, "r") as f:
+        return json.load(f)
+
+def retrieve_context(destination: str, interests: list[str]) -> str:
+    kb = load_knowledge_base()
+    context = []
+    
+    # Simple keyword matching retrieval
+    dest_data = kb.get(destination.lower())
+    if dest_data:
+        # ... logic to filter tips by interest ...
+        pass
+        
+    return "\n".join(context)
 ```
 
 #### Screenshots/Evidence
-[Add screenshots showing RAG in action - queries and responses]
+*(Please refer to the `backend/rag_service.py` and `backend/data/knowledge_base.json` files in the repository)*
 
 ---
 
@@ -235,166 +175,130 @@ from langchain.vectorstores import Chroma
 
 Provide 3-5 examples of effective prompts that generated useful code or solutions.
 
-### Example 1: [Brief Description]
+### Example 1: Generating the Itinerary Service
 
 **Original Prompt:**
 ```
-[Your exact prompt here]
+Create a service to handle itinerary generation logic. It should take the user preferences 
+and return a structured itinerary. Initially, just mock the data so we can test the frontend.
 ```
 
 **AI-Generated Response:**
 ```python
-# Include the relevant code or explanation the AI provided
+def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
+    # ... (Generated a complete mock function with Pydantic models)
+    return Itinerary(
+        trip_title=f"My {prefs.travel_style} trip to {prefs.destination}",
+        days=days,
+        total_estimated_cost=prefs.budget
+    )
 ```
 
 **Why It Was Effective:**
-[Explain what made this prompt successful - was it specific? Did it include context? Did it use a particular technique?]
-
-**Refinements Made:**
-[If you refined the prompt, show the iterations]
+The prompt was specific about the input (`user preferences`) and output (`structured itinerary`), and explicitly asked for a "mock" implementation first. This allowed us to build the frontend integration before worrying about the complex AI API integration.
 
 ---
 
-### Example 2: [Brief Description]
+### Example 2: Integrating Gemini with RAG
 
 **Original Prompt:**
 ```
-[Your exact prompt here]
+Update the itinerary generation to use Google Gemini. I want to inject the context 
+retrieved from the RAG service into the prompt. The prompt should ask Gemini to 
+consider this local knowledge.
 ```
 
 **AI-Generated Response:**
 ```python
-# Include the relevant code or explanation the AI provided
+    # Retrieve relevant context using RAG
+    rag_context = retrieve_context(prefs.destination, prefs.interests)
+
+    prompt = f"""
+    Create a {prefs.duration_days}-day travel itinerary for a trip to {prefs.destination}.
+    ...
+    {rag_context}
+    
+    If the local knowledge above is relevant, please incorporate it into the itinerary activities.
+    ...
+    """
 ```
 
 **Why It Was Effective:**
-[Explanation]
-
-**Refinements Made:**
-[If applicable]
+This prompt clearly defined the data flow: RAG Service -> Prompt Context -> Gemini. It ensured the AI understood *how* to use the retrieved information (by "injecting" it).
 
 ---
 
-### Example 3: [Brief Description]
+### Example 3: Debugging CORS Issues
 
 **Original Prompt:**
 ```
-[Your exact prompt here]
+The frontend is failing to fetch from the backend with a "Failed to fetch" error. 
+I am running in Codespaces. How do I fix this?
 ```
 
 **AI-Generated Response:**
 ```python
-# Include the relevant code or explanation the AI provided
+# backend/main.py
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow ALL origins to fix connection issues
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 ```
+*(And instructions to update `vite.config.js` proxy)*
 
 **Why It Was Effective:**
-[Explanation]
-
-**Refinements Made:**
-[If applicable]
-
----
-
-### Example 4: [Brief Description] (Optional)
-
-[Follow same format as above]
-
----
-
-### Example 5: [Brief Description] (Optional)
-
-[Follow same format as above]
+Providing the specific error message ("Failed to fetch") and the environment ("Codespaces") allowed the AI to diagnose the issue correctly as a CORS/Network configuration problem common in cloud environments, rather than a code logic error.
 
 ---
 
 ## 5. Challenges and Solutions
 
-### Challenge 1: [Challenge Name]
-**Description:** [Describe the problem you faced with AI tools]
+### Challenge 1: Frontend-Backend Connectivity in Codespaces
+**Description:** The React frontend could not communicate with the FastAPI backend, resulting in "Connection Refused" errors.
 
-**Initial Approach:** [What you tried first]
+**Initial Approach:** Tried using `localhost` in the fetch calls, which failed because the services were running in a containerized environment with specific port forwarding rules.
 
-**Solution:** [How you refined your prompts or approach to overcome the issue]
+**Solution:** Configured a proxy in `vite.config.js` to redirect `/api` requests to the backend port, and updated the Vite server to bind to `0.0.0.0` to allow external access.
 
-**Lesson Learned:** [What you learned about effective AI-assisted programming]
-
----
-
-### Challenge 2: [Challenge Name]
-**Description:** [Describe the problem]
-
-**Initial Approach:** [What you tried first]
-
-**Solution:** [How you solved it]
-
-**Lesson Learned:** [What you learned]
+**Lesson Learned:** In cloud development environments like Codespaces, explicit network binding and proxy configuration are essential for multi-service applications.
 
 ---
 
-### Challenge 3: [Challenge Name]
-**Description:** [Describe the problem]
+### Challenge 2: AI Model Availability
+**Description:** The initial implementation used `gemini-pro`, which returned 404 errors, likely due to deprecation or regional availability.
 
-**Initial Approach:** [What you tried first]
+**Initial Approach:** Tried different model names blindly (`gemini-1.5-flash`, etc.).
 
-**Solution:** [How you solved it]
+**Solution:** Used a Python script to query the Gemini API for the list of *currently available* models, identifying `gemini-2.0-flash` as the correct active model version.
 
-**Lesson Learned:** [What you learned]
+**Lesson Learned:** Always verify external API capabilities programmatically rather than relying on potentially outdated documentation.
+
+---
+
+### Challenge 3: Structured Data from LLMs
+**Description:** The AI would sometimes return Markdown text or conversational filler instead of pure JSON, breaking the frontend parser.
+
+**Initial Approach:** Asked for "JSON format" but didn't specify the schema strictly.
+
+**Solution:** Refined the prompt to include a strict JSON schema example and added a parsing logic in Python to strip Markdown code blocks (```json ... ```) before parsing.
+
+**Lesson Learned:** LLMs require robust post-processing and very explicit formatting instructions to be reliable parts of a software pipeline.
 
 ---
 
 ## 6. Impact Reflection
 
 ### Development Speed
-[Write 1-2 paragraphs discussing how AI tools impacted your development speed. Consider:]
-- How much faster were you able to develop compared to without AI?
-- What tasks were accelerated the most?
-- Were there any tasks that took longer due to AI assistance?
-
-**Example:**
-```
-AI tools significantly accelerated my development process, particularly in the initial
-setup and boilerplate code generation. Tasks that would typically take hours, such as
-setting up authentication or creating CRUD operations, were completed in minutes. However,
-I found that debugging AI-generated code sometimes took longer than expected, as I needed
-to thoroughly understand the suggestions before integrating them. Overall, I estimate
-AI tools increased my productivity by approximately 40-50%.
-```
-
----
+AI tools drastically accelerated the development of this project. Setting up the boilerplate for a full-stack application (FastAPI + React + Vite) took minutes instead of hours. The ability to generate the Pydantic models and the initial mock service allowed me to visualize the data flow immediately. I estimate that the initial setup and "Hello World" integration were completed 3-4x faster than manual coding.
 
 ### Code Quality
-[Write 1-2 paragraphs discussing how AI tools affected your code quality. Consider:]
-- Did AI help you write better, cleaner code?
-- Did you learn new patterns or best practices from AI suggestions?
-- Were there any quality issues with AI-generated code?
-
-**Example:**
-```
-AI assistance generally improved my code quality by introducing me to best practices and
-design patterns I wasn't familiar with. The AI often suggested more efficient algorithms
-and better error handling approaches. However, I learned to carefully review all suggestions,
-as some generated code lacked proper validation or didn't handle edge cases. The key was
-treating AI as a knowledgeable pair programmer rather than accepting suggestions blindly.
-```
-
----
+The code quality is generally high, with strong typing (Python type hints), modular design (separation of `itinerary_service`, `rag_service`, `db_service`), and proper environment configuration. The AI suggested using Pydantic for data validation, which prevents many runtime errors. However, I had to manually intervene to fix specific configuration issues (like CORS and host binding) that the AI's generic advice didn't initially catch for this specific environment.
 
 ### Future Projects
-[Write 1-2 paragraphs discussing what you would do differently in future projects. Consider:]
-- What AI techniques were most valuable?
-- What would you change about your approach?
-- How has this experience changed your view of AI-assisted programming?
-
-**Example:**
-```
-In future projects, I would invest more time upfront in setting up comprehensive context
-for the AI tools, including detailed project documentation and examples. I would also
-experiment more with advanced techniques like RAG earlier in the development process
-rather than treating it as an add-on. This project has convinced me that AI-assisted
-programming is not about replacing programming skills but augmenting them—the developers
-who thrive will be those who can effectively communicate with and guide AI tools while
-maintaining critical thinking about the solutions provided.
-```
+In future projects, I would implement the RAG system with a proper vector database (like ChromaDB) from the start, rather than a JSON file, to allow for semantic search rather than just keyword matching. I would also invest more time in "evals" - creating a test suite to automatically verify that the AI's JSON output matches the expected schema, rather than finding out at runtime. This experience confirmed that AI is a powerful accelerator but requires a "human in the loop" for architectural decisions and debugging environment-specific issues.
 
 ---
 

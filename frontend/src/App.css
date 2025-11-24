@@ -1,26 +1,15 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-}
-
-.container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-}
 
 .card {
   padding: 2em;
-  background-color: #2a2a2a;
-  color: #ffffff; /* Force white text */
+  background-color: rgba(255, 255, 255, 0.05); /* Glassy effect on dark navy */
+  border: 1px solid rgba(167, 198, 255, 0.1); /* Subtle light blue border */
+  color: var(--white);
   border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
   width: 100%;
   max-width: 500px;
   margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
 }
 
 .form-group {
@@ -32,7 +21,7 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: bold;
-  color: #e0e0e0; /* Light grey for labels */
+  color: var(--light-blue);
 }
 
 .form-group input,
@@ -40,51 +29,63 @@
   width: 100%;
   padding: 0.5rem;
   border-radius: 4px;
-  border: 1px solid #555;
-  background-color: #333;
-  color: white;
+  border: 1px solid var(--primary-blue);
+  background-color: rgba(10, 26, 47, 0.8); /* Dark navy background */
+  color: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--turquoise-accent);
+  box-shadow: 0 0 0 2px rgba(0, 194, 168, 0.2);
 }
 
 button {
   margin-top: 1rem;
   width: 100%;
-  background-color: #646cff; /* Make button blue */
-  color: white;
+  background-color: var(--primary-blue);
+  color: var(--white);
+  font-weight: bold;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
 button:hover {
-  background-color: #535bf2;
+  background-color: var(--turquoise-accent);
 }
 
 .result {
   text-align: left;
   width: 100%;
   max-width: 800px;
-  color: #ffffff; /* Force white text for results */
+  color: var(--white);
 }
 
 .day-card {
-  background-color: #1a1a1a;
-  color: #ffffff; /* Force white text */
+  background-color: rgba(255, 255, 255, 0.03);
+  color: var(--white);
   padding: 1.5rem;
   margin-bottom: 1rem;
   border-radius: 8px;
-  border-left: 4px solid #646cff;
+  border-left: 4px solid var(--turquoise-accent);
 }
 
 .day-card h3 {
-  color: #646cff; /* Make the day header blue for contrast */
+  color: var(--light-blue);
   margin-top: 0;
 }
 
 .day-card strong {
-  color: #a5a9ff; /* Light blue for times */
+  color: var(--turquoise-accent);
 }
 
 .day-card small {
-  color: #aaaaaa; /* Light grey for details */
+  color: #aaaaaa;
 }
-
 
 .day-card ul {
   list-style-type: none;
@@ -94,7 +95,7 @@ button:hover {
 .day-card li {
   margin-bottom: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .day-card li:last-child {
@@ -111,41 +112,97 @@ button:hover {
 
 /* Auth Styles */
 .auth-container {
-  background: #f9f9f9;
+  background: rgba(255, 255, 255, 0.05);
   padding: 2rem;
   border-radius: 8px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
   max-width: 400px;
   margin: 0 auto;
+  border: 1px solid rgba(167, 198, 255, 0.1);
 }
 
 .auth-container h2 {
-  color: #333;
+  color: var(--white);
   margin-bottom: 1.5rem;
 }
 
 .link-btn {
   background: none;
   border: none;
-  color: #007bff;
+  color: var(--light-blue);
   cursor: pointer;
   text-decoration: underline;
   margin-top: 1rem;
+  width: auto;
+  padding: 0;
+}
+
+.link-btn:hover {
+  color: var(--turquoise-accent);
+  background: none;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  width: 100%;
+  max-width: 800px;
   margin-bottom: 2rem;
 }
 
 .sign-out-btn {
-  background-color: #dc3545;
-  padding: 0.5rem 1rem;
-  font-size: 0.9rem;
+  width: auto;
+  margin-top: 0;
+  background-color: transparent;
+  border: 1px solid var(--light-blue);
+  color: var(--light-blue);
 }
 
 .sign-out-btn:hover {
-  background-color: #c82333;
+  background-color: var(--light-blue);
+  color: var(--dark-navy);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 1.5rem 0;
+  color: var(--light-blue);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid rgba(167, 198, 255, 0.2);
+}
+
+.divider span {
+  padding: 0 10px;
+  font-size: 0.9em;
+}
+
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  color: #757575;
+  border: 1px solid #dadce0;
+  margin-top: 0;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.google-btn:hover {
+  background-color: #f8f9fa;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-color: #d2e3fc;
+}
+
+.google-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
 }

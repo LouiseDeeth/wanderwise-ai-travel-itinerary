@@ -5,5 +5,5 @@ venv/
 .pytest_cache/
 frontend/node_modules/
 frontend/dist/
-backend/uvicorn.log
-backend/frontend.log
+*.log
+backend/*.log

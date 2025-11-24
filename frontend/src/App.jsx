@@ -5,7 +5,7 @@ function App() {
   const [formData, setFormData] = useState({
     destination: '',
     duration_days: 3,
-    budget: 'medium',
+    budget: 1000,
     interests: '',
     travel_style: 'relaxed'
   })
@@ -33,7 +33,8 @@ function App() {
         body: JSON.stringify({
           ...formData,
           interests: formData.interests.split(',').map(i => i.trim()),
-          duration_days: parseInt(formData.duration_days)
+          duration_days: parseInt(formData.duration_days),
+          budget: parseFloat(formData.budget)
         }),
       })
 
@@ -82,12 +83,16 @@ function App() {
           </div>
 
           <div className="form-group">
-            <label>Budget:</label>
-            <select name="budget" value={formData.budget} onChange={handleChange}>
-              <option value="low">Low (Budget-friendly)</option>
-              <option value="medium">Medium (Standard)</option>
-              <option value="high">High (Luxury)</option>
-            </select>
+            <label>Budget ($):</label>
+            <input
+              type="number"
+              name="budget"
+              value={formData.budget}
+              onChange={handleChange}
+              min="0"
+              step="100"
+              required
+            />
           </div>
 
           <div className="form-group">

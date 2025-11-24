@@ -4,7 +4,7 @@ from typing import List, Optional
 class TravelPreferences(BaseModel):
     destination: str
     duration_days: int
-    budget: str  # e.g., "low", "medium", "high"
+    budget: float  # Changed to float to match DB numeric type
     interests: List[str]  # e.g., ["history", "food", "nature"]
     travel_style: Optional[str] = "relaxed" # e.g., "relaxed", "packed"
 

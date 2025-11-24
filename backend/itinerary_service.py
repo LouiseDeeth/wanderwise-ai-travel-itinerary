@@ -3,6 +3,7 @@ import os
 import json
 import google.generativeai as genai
 from dotenv import load_dotenv
+from rag_service import retrieve_context
 
 load_dotenv()
 
@@ -53,7 +54,7 @@ def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
     return Itinerary(
         trip_title=f"My {prefs.travel_style} trip to {prefs.destination}",
         days=days,
-        total_estimated_cost=prefs.budget
+        total_estimated_cost=str(prefs.budget)
     )
 
 def generate_itinerary_with_ai(prefs: TravelPreferences) -> Itinerary:
@@ -65,11 +66,18 @@ def generate_itinerary_with_ai(prefs: TravelPreferences) -> Itinerary:
         print("No Gemini API key found, using mock data.")
         return generate_mock_itinerary(prefs)
 
+    # Retrieve relevant context using RAG
+    rag_context = retrieve_context(prefs.destination, prefs.interests)
+
     prompt = f"""
     Create a {prefs.duration_days}-day travel itinerary for a trip to {prefs.destination}.
-    Budget: {prefs.budget}
+    Budget: ${prefs.budget}
     Interests: {', '.join(prefs.interests)}
     Travel Style: {prefs.travel_style}
+
+    {rag_context}
+    
+    If the local knowledge above is relevant, please incorporate it into the itinerary activities.
 
     Return the response in strict JSON format matching this structure:
     {{

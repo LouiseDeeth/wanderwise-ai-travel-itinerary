@@ -1,0 +1,52 @@
+[
+  {
+    "destination": "Paris",
+    "category": "food",
+    "content": "Le Petit Marché near Place des Vosges offers amazing duck confit at a reasonable price. It's a favorite among locals."
+  },
+  {
+    "destination": "Paris",
+    "category": "history",
+    "content": "Visit the Musée Carnavalet for the history of Paris. It is often less crowded than the Louvre and is free to enter."
+  },
+  {
+    "destination": "Paris",
+    "category": "nature",
+    "content": "Promenade Plantée is a beautiful elevated park built on an old railway viaduct, perfect for a relaxed walk away from traffic."
+  },
+  {
+    "destination": "London",
+    "category": "food",
+    "content": "Borough Market is a must-visit for foodies, but go on a weekday morning to avoid the massive crowds."
+  },
+  {
+    "destination": "London",
+    "category": "history",
+    "content": "The Sir John Soane's Museum is a hidden gem packed with antiquities and art. It's free and very atmospheric."
+  },
+  {
+    "destination": "London",
+    "category": "nature",
+    "content": "Kyoto Garden in Holland Park offers a serene Japanese-style garden experience in the middle of the city."
+  },
+  {
+    "destination": "Tokyo",
+    "category": "food",
+    "content": "For the best Ramen, try the small shops in 'Omoide Yokocho' (Memory Lane) in Shinjuku."
+  },
+  {
+    "destination": "Tokyo",
+    "category": "history",
+    "content": "The Edo-Tokyo Open Air Architectural Museum showcases historic Japanese buildings that were relocated and preserved."
+  },
+  {
+    "destination": "Rome",
+    "category": "food",
+    "content": "Avoid restaurants right next to major monuments. Walk a few blocks into Trastevere for authentic Roman pasta like Cacio e Pepe."
+  },
+  {
+    "destination": "Rome",
+    "category": "history",
+    "content": "The Baths of Caracalla are massive ancient ruins that are often less crowded than the Colosseum but just as impressive."
+  }
+]

@@ -1,3 +1,23 @@
+"""
+itinerary_service.py - AI Itinerary Generation Service
+
+This module handles the core AI functionality for generating travel itineraries.
+It uses Google's Gemini AI model with RAG (Retrieval-Augmented Generation) context
+to create personalized day-by-day travel plans.
+
+Functions:
+    generate_mock_itinerary: Creates a test itinerary without AI (for development)
+    generate_itinerary_with_ai: Main function that calls Gemini API with RAG context
+
+AI Integration:
+    - Model: Google Gemini 2.0 Flash
+    - Context: RAG-enhanced prompts with local travel knowledge
+    - Output: Structured JSON parsed into Pydantic models
+
+Author: Louise Deeth
+Date: November 2025
+"""
+
 from models import TravelPreferences, Itinerary, ItineraryDay, Activity
 import os
 import json
@@ -5,9 +25,10 @@ import google.generativeai as genai
 from dotenv import load_dotenv
 from rag_service import retrieve_context
 
+# Load environment variables
 load_dotenv()
 
-# Configure Gemini
+# Configure Google Gemini AI with API key from environment
 if os.getenv("GEMINI_API_KEY"):
     genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 

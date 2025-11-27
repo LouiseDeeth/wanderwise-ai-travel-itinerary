@@ -82,9 +82,9 @@ might not have prioritized otherwise, making the itinerary more unique.
 
 ## 3. Advanced Technique Implementation
 
-**I implemented:** ☐ MCP (Model Context Protocol)  ☑ RAG (Retrieval-Augmented Generation)
+**I implemented:** ☐ MCP (Model Context Protocol)  ✅ RAG (Retrieval-Augmented Generation)
 
-**I used this technique:** ☐ For Development (to help me code)  ☑ In My App (as a user feature)
+**I used this technique:** ☐ For Development (to help me code)  ✅ In My App (as a user feature)
 
 ---
 

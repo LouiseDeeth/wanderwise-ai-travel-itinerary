@@ -1,95 +1,185 @@
 [![Open in Codespaces](https://classroom.github.com/assets/launch-codespace-2972f46106e565e64193e422d61a12cf1da4916b45550586e14ef0a7c637dd04.svg)](https://classroom.github.com/open-in-codespaces?assignment_repo_id=21774290)
-# AIAP Final Project
+# WanderWise - AI Travel Itinerary Builder
 
-**Title:** Travel Itinerary Builder 
-**Name:** Louise Deeth 
+**Title:** WanderWise - AI Travel Itinerary Builder  
+**Name:** Louise Deeth  
 **Student ID:** G00424657  
 **Link to Screencast:** (Insert link)
+
+---
 
 ## 📚 Documentation
 
 - **[AI-USAGE.md](./AI-USAGE.md)** - Detailed documentation of AI-assisted programming techniques used in this project
 
-## Application Function
+---
 
-**Travel Itinerary Builder**
+## 🌍 Application Overview
 
-This application generates personalized travel plans using AI. Key features include:
-- **AI-generated personalised travel plans**: Custom itineraries based on your interests.
-- **Budget-friendly recommendations**: Suggestions that fit your budget.
-- **RAG (Retrieval-Augmented Generation)**: Suggestions based on travel preferences and local data.
-- **MCP (Model Context Protocol)**: Connects to travel, weather, and booking APIs for real-time information.
+**WanderWise** is an AI-powered travel itinerary generator that creates personalized day-by-day travel plans based on user preferences.
 
-## Running the Application
+### Key Features:
+- **AI-Generated Itineraries**: Custom travel plans powered by Google Gemini AI
+- **RAG Integration**: Retrieval-Augmented Generation using local travel knowledge base for enhanced recommendations
+- **Multi-Currency Support**: Choose from USD, EUR, GBP, JPY, AUD, CAD
+- **Theme Customization**: 10 visual themes to personalize the app experience
+- **Saved Trips**: View, manage, and delete your saved itineraries
+- **Supabase Integration**: Cloud database for persistent storage of trips
+- **Responsive Design**: Works on desktop and mobile devices
 
-Follow these steps to run the application locally.
+---
 
-### Prerequisites
-- Python 3.8+
-- Node.js and npm
+## 🚀 Running the Application
 
-### Backend Setup (Python)
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
-2. Install Python dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Run the backend server:
-   ```bash
-   uvicorn main:app --reload
-   ```
-   The backend will be available at `http://localhost:8000`.
+### Quick Start (Recommended)
+From the project root directory, run:
+```bash
+./start.sh
+```
+This will automatically start both the backend and frontend servers.
 
-### Frontend Setup (React)
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-   The frontend will be available at `http://localhost:5173`.
+- **Frontend**: http://localhost:5173
+- **Backend**: http://localhost:8000
 
-## Minimum Project Requirements
+To stop the servers:
+```bash
+pkill -f 'uvicorn|vite'
+```
 
-Confirm and demonstrate how you have met all minimum project requirements:
+---
 
-* The project, including code and documentation, will be fully contained in the provided Git repo.
-* The project **MUST** contain a working app which matches the app you chose.
-* **Python backend is REQUIRED** for all AI/RAG/database logic.
-* The app must include Backend as a Service (BaaS) integration such as Firebase or Supabase.
-* **Implement at least ONE advanced AI technique** (MCP or RAG) either for development or in your app.
-* The app must not resemble in any way an app you have previously developed for another module or are currently developing for any project.
-* The application must run. 30% grade reduction if code does not compile.
-* You MUST have a Screencast explaining your code. 50% reduction in grade if no screencast is provided or is inaccessible.
-* You MUST have a completed **AI-USAGE.md** file documenting your AI-assisted programming techniques.
-* The application code must be formatted in a consistent and standard way.
-* The code must contain comments. One comment per class, method and variable at minimum.
-* There must be two commits per week minimum (Note: Should be many commits per day coding).
-* The documentation and commentary must be free of grammar and spelling mistakes.## Project Requirements above and beyond
+### Manual Setup
 
-Discuss any application features or design elements that show you went above and beyond basic requirements.
+#### Prerequisites
+- Python 3.10+
+- Node.js 18+ and npm
+- GitHub Codespaces (recommended) or local development environment
 
-## Application Architecture
+#### Environment Variables
+Create a `.env` file in the project root with:
+```env
+GEMINI_API_KEY=your_gemini_api_key
+SUPABASE_URL=your_supabase_url
+SUPABASE_KEY=your_supabase_anon_key
+```
 
-Discuss in detail how the application is structured. List all pages and their purpose. List their methods and what they do. Discuss what structures are used to store data object.
+#### Backend Setup (Python/FastAPI)
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
 
-Add a screenshot of the application architecture.
+#### Frontend Setup (React/Vite)
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-## Roadblocks and Unfinished Functionality
+---
 
-Discuss the issues you faced with creating your application. Provide possible solutions to these issues. What would you have done differently if you had to do this again? What did you not get finished?
+## 🏗️ Application Architecture
 
-## Resources
+### Technology Stack
+| Layer | Technology |
+|-------|------------|
+| Frontend | React 18 + Vite |
+| Backend | Python 3 + FastAPI |
+| AI | Google Gemini API |
+| Database | Supabase (PostgreSQL) |
+| Styling | CSS with CSS Variables for theming |
 
-Provide links to resources used:
+### Project Structure
+```
+├── backend/
+│   ├── main.py              # FastAPI app with API endpoints
+│   ├── models.py            # Pydantic data models
+│   ├── itinerary_service.py # AI itinerary generation logic
+│   ├── rag_service.py       # RAG context retrieval
+│   ├── db_service.py        # Supabase database operations
+│   ├── data/
+│   │   └── knowledge_base.json  # RAG knowledge base
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx          # Main app with routing & state
+│   │   ├── pages/
+│   │   │   ├── Dashboard.jsx    # Itinerary generation form
+│   │   │   ├── MyTrips.jsx      # Saved trips display
+│   │   │   ├── ThemePage.jsx    # Theme selection
+│   │   │   └── CurrencyPage.jsx # Currency selection
+│   │   ├── components/
+│   │   │   └── Header.jsx   # Navigation header
+│   │   └── assets/          # Images and logos
+│   └── vite.config.js       # Vite config with API proxy
+├── start.sh                 # Quick start script
+├── AI-USAGE.md              # AI tools documentation
+└── README.md                # This file
+```
 
-* [YouTube](https://www.youtube.com/watch?v=Y0vH5Cm3HAk) - YouTube Tutorial I found helpful
+### API Endpoints
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/` | Health check |
+| POST | `/api/generate-itinerary` | Generate new itinerary |
+| GET | `/api/itineraries` | Get all saved trips |
+| DELETE | `/api/itineraries/{id}` | Delete a saved trip |
+
+### Pages Overview
+1. **Dashboard** (`/`) - Main page with itinerary generation form
+2. **My Trips** (`/my-trips`) - View and manage saved itineraries
+3. **Themes** (`/themes`) - Select from 10 color themes
+4. **Currency** (`/currency`) - Choose preferred currency
+
+---
+
+## ✅ Minimum Project Requirements
+
+| Requirement | Status | Implementation |
+|-------------|--------|----------------|
+| Python Backend | ✅ | FastAPI with AI/RAG/database logic |
+| BaaS Integration | ✅ | Supabase for trip storage |
+| AI Integration | ✅ | Google Gemini API |
+| Advanced AI Technique | ✅ | RAG with local knowledge base |
+| Code Comments | ✅ | JSDoc comments on all pages |
+| Regular Commits | ✅ | Multiple commits per session |
+| AI-USAGE.md | ✅ | Comprehensive documentation |
+| Screencast | 🔲 | (To be completed) |
+
+---
+
+## ⭐ Features Above and Beyond
+
+- **10 Custom Themes**: Users can personalize the app's appearance with themes like "Neon Tokyo", "Nordic Clean", "Midnight Express"
+- **Multi-Currency Support**: 6 different currencies with symbols
+- **Responsive Mobile Design**: Works on phones using developer tools mobile view
+- **Quick Start Script**: `./start.sh` for easy development setup
+- **Delete Functionality**: Users can remove saved trips with confirmation
+
+---
+
+## 🚧 Roadblocks and Unfinished Functionality
+
+### Challenges Faced
+1. **CORS Issues in Codespaces**: Solved by configuring Vite proxy and CORS middleware
+2. **Gemini Model Availability**: Initial model (`gemini-pro`) was unavailable; switched to `gemini-2.0-flash`
+3. **Supabase Currency Column**: Required manual addition in Supabase dashboard (completed)
+
+### Future Improvements
+- Add user authentication (sign in/sign out functionality)
+- Implement semantic search in RAG using vector embeddings
+- Add the search functionality in the header
+- Export itineraries to PDF
+- Add map integration for locations
+
+---
+
+## 📖 Resources
+
+- [FastAPI Documentation](https://fastapi.tiangolo.com/)
+- [React Documentation](https://react.dev/)
+- [Vite Documentation](https://vitejs.dev/)
+- [Supabase Documentation](https://supabase.com/docs)
+- [Google Gemini API](https://ai.google.dev/)
+- [GitHub Copilot](https://github.com/features/copilot)

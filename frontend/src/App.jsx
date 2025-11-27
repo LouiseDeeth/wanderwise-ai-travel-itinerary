@@ -12,7 +12,7 @@ import './App.css'
 function App() {
   const [session, setSession] = useState(null)
   const [theme, setTheme] = useState('wanderlust')
-  const [currency, setCurrency] = useState({ id: 'USD', name: 'US Dollar', symbol: '$' })
+  const [currency, setCurrency] = useState({ id: 'EUR', name: 'Euro', symbol: '€' })
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)

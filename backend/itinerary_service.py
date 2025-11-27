@@ -24,7 +24,7 @@ def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
             time="12:00 PM",
             description=f"Lunch at a famous local restaurant in {prefs.destination}",
             location=f"Downtown {prefs.destination}",
-            estimated_cost="$$"
+            estimated_cost=f"{prefs.currency}{prefs.currency}"
         ))
     
     if "history" in prefs.interests:
@@ -32,7 +32,7 @@ def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
             time="10:00 AM",
             description=f"Visit the historic museum of {prefs.destination}",
             location=f"Old Town {prefs.destination}",
-            estimated_cost="$"
+            estimated_cost=f"{prefs.currency}"
         ))
         
     # Fill in a default activity if empty
@@ -54,7 +54,7 @@ def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
     return Itinerary(
         trip_title=f"My {prefs.travel_style} trip to {prefs.destination}",
         days=days,
-        total_estimated_cost=str(prefs.budget)
+        total_estimated_cost=f"{prefs.currency}{prefs.budget}"
     )
 
 def generate_itinerary_with_ai(prefs: TravelPreferences) -> Itinerary:
@@ -71,7 +71,7 @@ def generate_itinerary_with_ai(prefs: TravelPreferences) -> Itinerary:
 
     prompt = f"""
     Create a {prefs.duration_days}-day travel itinerary for a trip to {prefs.destination}.
-    Budget: ${prefs.budget}
+    Budget: {prefs.currency}{prefs.budget}
     Interests: {', '.join(prefs.interests)}
     Travel Style: {prefs.travel_style}
 
@@ -90,12 +90,12 @@ def generate_itinerary_with_ai(prefs: TravelPreferences) -> Itinerary:
                         "time": "string",
                         "description": "string",
                         "location": "string",
-                        "estimated_cost": "string"
+                        "estimated_cost": "string (e.g. {prefs.currency}20)"
                     }}
                 ]
             }}
         ],
-        "total_estimated_cost": "string"
+        "total_estimated_cost": "string (e.g. {prefs.currency}500)"
     }}
     """
 

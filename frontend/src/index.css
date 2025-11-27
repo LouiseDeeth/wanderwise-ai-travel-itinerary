@@ -1,18 +1,23 @@
+/* =========================================
+   Global CSS Variables & Reset
+   ========================================= */
 :root {
-  /* New Color Scheme */
-  --primary-blue: #1A73E8;
-  --light-blue: #A7C6FF;
-  --turquoise-accent: #00C2A8;
-  --white: #FFFFFF;
-  --dark-navy: #0A1A2F;
-
+  /* Base Variables (Default to Forest for now, but will be overridden by data-theme) */
+  --primary-color: #059669;
+  --secondary-color: #ca8a04;
+  --accent-color: #0284C7;
+  --bg-color: #f0fdf4;
+  --text-color: #1c1917;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+  
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: dark;
-  color: var(--white);
-  background-color: var(--dark-navy);
+  color-scheme: light;
+  color: var(--text-color);
+  background-color: var(--bg-color);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -20,30 +25,158 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* =========================================
+   Theme Definitions
+   ========================================= */
+
+/* Theme: Global Horizon (Wanderlust Blue & Sunset) */
+[data-theme="wanderlust"] {
+  --primary-color: #0EA5E9;
+  --secondary-color: #F59E0B;
+  --accent-color: #10B981;
+  --bg-color: #F8FAFC;
+  --text-color: #1E293B;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Aegean Breeze (Mediterranean Escape) */
+[data-theme="mediterranean"] {
+  --primary-color: #2563EB;      
+  --secondary-color: #0891B2;   
+  --accent-color: #EAB308;       
+  --bg-color: #FEFCE8;         
+  --text-color: #0F172A;    
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Wilderness Echo (Adventure Green & Earth) */
+[data-theme="forest"] {
+  --primary-color: #059669;
+  --secondary-color: #D97706;
+  --accent-color: #0284C7;
+  --bg-color: #F5F5F4;
+  --text-color: #292524;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Opulent Voyage (Luxury Travel) */
+[data-theme="luxury"] {
+  --primary-color: #7C3AED;
+  --secondary-color: #EC4899;
+  --accent-color: #F59E0B;
+  --bg-color: #FAFAF9;
+  --text-color: #18181B;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Digital Nomad (Modern Travel / Tech Look) */
+[data-theme="modern"] {
+  --primary-color: #1A73E8;
+  --secondary-color: #00C2A8;
+  --accent-color: #A7C6FF;
+  --bg-color: #F8FAFC;
+  --text-color: #0A1A2F;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Solar Flare (Sunset Gradient) */
+[data-theme="sunset"] {
+  --primary-color: #FF6F61;
+  --secondary-color: #7A4FFF;
+  --accent-color: #FFCB42;
+  --bg-color: #FFEFE2;
+  --text-color: #2B2B2B;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Serengeti Plains (Forest Green + Sand + Sky Blue) */
+[data-theme="nature"] {
+  --primary-color: #1E5A3C;      
+  --secondary-color: #0284C7;    
+  --accent-color: #10B981;       
+  --bg-color: #FAF8F3;         
+  --text-color: #1F2937;      
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Neon Tokyo (Purple + Aqua + Black) */
+[data-theme="futuristic"] {
+  --primary-color: #6C63FF;
+  --secondary-color: #38B6FF;
+  --accent-color: #3A3D98;
+  --bg-color: #F4F4F4;
+  --text-color: #1E1E1E;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Nordic Clean (Minimal Neutral) */
+[data-theme="minimal"] {
+  --primary-color: #3B82F6;
+  --secondary-color: #F59E0B;
+  --accent-color: #4D4D4D;
+  --bg-color: #EDEDED;
+  --text-color: #4D4D4D;
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+/* Theme: Midnight Express (Dark Mode) */
+[data-theme="dark"] {
+  --primary-color: #38BDF8;     
+  --secondary-color: #FB923C;     
+  --accent-color: #34D399;        
+  --bg-color: #0F172A;           
+  --text-color: #F1F5F9;       
+  --card-bg: #1E293B;          
+  --input-bg: #334155;          
+}
+
+/* =========================================
+   Global Element Styles
+   ========================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 a {
   font-weight: 500;
-  color: var(--light-blue);
+  color: var(--primary-color);
   text-decoration: inherit;
 }
 a:hover {
-  color: var(--turquoise-accent);
+  color: var(--secondary-color);
 }
 
 body {
   margin: 0;
-  display: flex;
-  place-items: center;
   min-width: 320px;
   min-height: 100vh;
-  background-color: var(--dark-navy);
+  background-color: var(--bg-color);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 h1 {
   font-size: 3.2em;
   line-height: 1.1;
-  color: var(--light-blue);
+  color: var(--text-color);
 }
 
+/* Button Styles */
 button {
   border-radius: 8px;
   border: 1px solid transparent;
@@ -51,30 +184,28 @@ button {
   font-size: 1em;
   font-weight: 500;
   font-family: inherit;
-  background-color: var(--primary-blue);
-  color: var(--white);
+  background-color: var(--primary-color);
+  color: #ffffff;
   cursor: pointer;
-  transition: background-color 0.25s, transform 0.1s;
+  transition: all 0.25s ease;
 }
 button:hover {
-  background-color: var(--turquoise-accent);
-  border-color: var(--turquoise-accent);
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  transform: translateY(-1px); 
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); 
 }
-}
+
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+/* System Preference Overrides */
 @media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
+  :root:not([data-theme]) {
+    /* Only apply if NO theme is set */
+    color: var(--text-color);
+    background-color: var(--bg-color);
   }
 }

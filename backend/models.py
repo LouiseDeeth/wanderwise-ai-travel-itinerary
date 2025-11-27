@@ -7,6 +7,7 @@ class TravelPreferences(BaseModel):
     budget: float  # Changed to float to match DB numeric type
     interests: List[str]  # e.g., ["history", "food", "nature"]
     travel_style: Optional[str] = "relaxed" # e.g., "relaxed", "packed"
+    currency: Optional[str] = "$"
 
 class Activity(BaseModel):
     time: str

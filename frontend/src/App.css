@@ -1,17 +1,33 @@
-
-.card {
-  padding: 2em;
-  background-color: rgba(255, 255, 255, 0.05); /* Glassy effect on dark navy */
-  border: 1px solid rgba(167, 198, 255, 0.1); /* Subtle light blue border */
-  color: var(--white);
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+/* =========================================
+   Layout & Container Styles
+   ========================================= */
+.container {
   width: 100%;
-  max-width: 500px;
-  margin-bottom: 2rem;
-  backdrop-filter: blur(10px);
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
 }
 
+/* =========================================
+   Card Component Styles
+   Used for forms and main content areas
+   ========================================= */
+.card {
+  padding: 2em;
+  background-color: var(--card-bg);
+  border: 1px solid #e7e5e4;
+  color: var(--text-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto 2rem auto;
+}
+
+/* =========================================
+   Form Elements
+   ========================================= */
 .form-group {
   margin-bottom: 1rem;
   text-align: left;
@@ -21,7 +37,7 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: bold;
-  color: var(--light-blue);
+  color: var(--text-color);
 }
 
 .form-group input,
@@ -29,23 +45,26 @@
   width: 100%;
   padding: 0.5rem;
   border-radius: 4px;
-  border: 1px solid var(--primary-blue);
-  background-color: rgba(10, 26, 47, 0.8); /* Dark navy background */
-  color: var(--white);
+  border: 1px solid #d6d3d1;
+  background-color: var(--input-bg);
+  color: var(--text-color);
 }
 
 .form-group input:focus,
 .form-group select:focus {
   outline: none;
-  border-color: var(--turquoise-accent);
-  box-shadow: 0 0 0 2px rgba(0, 194, 168, 0.2);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
 }
 
+/* =========================================
+   Buttons
+   ========================================= */
 button {
   margin-top: 1rem;
   width: 100%;
-  background-color: var(--primary-blue);
-  color: var(--white);
+  background-color: var(--secondary-color);
+  color: #ffffff;
   font-weight: bold;
   padding: 0.8rem;
   border: none;
@@ -55,36 +74,41 @@ button {
 }
 
 button:hover {
-  background-color: var(--turquoise-accent);
+  background-color: var(--primary-color);
 }
 
+/* =========================================
+   Itinerary Results
+   ========================================= */
 .result {
   text-align: left;
   width: 100%;
   max-width: 800px;
-  color: var(--white);
+  color: var(--text-color);
+  margin: 0 auto;
 }
 
 .day-card {
-  background-color: rgba(255, 255, 255, 0.03);
-  color: var(--white);
+  background-color: var(--card-bg);
+  color: var(--text-color);
   padding: 1.5rem;
   margin-bottom: 1rem;
   border-radius: 8px;
-  border-left: 4px solid var(--turquoise-accent);
+  border-left: 4px solid var(--accent-color);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
 }
 
 .day-card h3 {
-  color: var(--light-blue);
+  color: var(--primary-color);
   margin-top: 0;
 }
 
 .day-card strong {
-  color: var(--turquoise-accent);
+  color: var(--secondary-color);
 }
 
 .day-card small {
-  color: #aaaaaa;
+  color: #57534e;
 }
 
 .day-card ul {
@@ -95,59 +119,66 @@ button:hover {
 .day-card li {
   margin-bottom: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid #e7e5e4;
 }
 
 .day-card li:last-child {
   border-bottom: none;
 }
 
+/* =========================================
+   Utility & Feedback
+   ========================================= */
 .error {
-  color: #ff6b6b;
+  color: #ef4444;
   margin: 1rem 0;
   padding: 1rem;
-  background-color: rgba(255, 107, 107, 0.1);
+  background-color: #fee2e2;
   border-radius: 4px;
+  border: 1px solid #fecaca;
 }
 
-/* Auth Styles */
+/* =========================================
+   Authentication Styles
+   ========================================= */
 .auth-container {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--card-bg);
   padding: 2rem;
   border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   max-width: 400px;
   margin: 0 auto;
-  border: 1px solid rgba(167, 198, 255, 0.1);
+  border: 1px solid #e7e5e4;
 }
 
 .auth-container h2 {
-  color: var(--white);
+  color: var(--text-color);
   margin-bottom: 1.5rem;
 }
 
 .link-btn {
   background: none;
   border: none;
-  color: var(--light-blue);
+  color: var(--primary-color);
   cursor: pointer;
   text-decoration: underline;
   margin-top: 1rem;
-  width: auto;
-  padding: 0;
+  font-size: 0.9rem;
+  width: 100%;
 }
 
 .link-btn:hover {
-  color: var(--turquoise-accent);
+  color: var(--secondary-color);
   background: none;
 }
 
+/* =========================================
+   Header & Navigation
+   ========================================= */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  max-width: 800px;
   margin-bottom: 2rem;
 }
 
@@ -155,48 +186,54 @@ button:hover {
   width: auto;
   margin-top: 0;
   background-color: transparent;
-  border: 1px solid var(--light-blue);
-  color: var(--light-blue);
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
 }
 
 .sign-out-btn:hover {
-  background-color: var(--light-blue);
-  color: var(--dark-navy);
+  background-color: var(--primary-color);
+  color: #ffffff;
 }
 
+/* =========================================
+   Dividers & Social Login
+   ========================================= */
 .divider {
   display: flex;
   align-items: center;
   text-align: center;
   margin: 1.5rem 0;
-  color: var(--light-blue);
+  color: #a8a29e;
 }
 
 .divider::before,
 .divider::after {
-  content: '';
+  content: "";
   flex: 1;
-  border-bottom: 1px solid rgba(167, 198, 255, 0.2);
+  border-bottom: 1px solid #e7e5e4;
 }
 
 .divider span {
   padding: 0 10px;
-  font-size: 0.9em;
 }
 
 .google-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: white;
+  background-color: #ffffff;
   color: #757575;
   border: 1px solid #dadce0;
-  margin-top: 0;
-  transition: background-color 0.2s, box-shadow 0.2s;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
 }
 
 .google-btn:hover {
-  background-color: #f8f9fa;
+  background-color: #f7f8f8;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
   border-color: #d2e3fc;
 }

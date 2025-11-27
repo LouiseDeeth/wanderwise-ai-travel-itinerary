@@ -11,8 +11,8 @@ const Header = ({ onSignOut }) => {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    width: '48px',
-    height: '48px',
+    width: '45px',
+    height: '45px',
     padding: 0,
     margin: 0,
     border: 'none',
@@ -47,9 +47,10 @@ const Header = ({ onSignOut }) => {
       display: 'flex', 
       justifyContent: 'space-between', 
       alignItems: 'center', 
-      padding: '0 2rem',
-      height: '100px',
+      padding: '0 1rem',
+      height: '80px',
       width: '100%',
+      minWidth: 0,
       margin: 0,
       boxSizing: 'border-box',
       backgroundColor: 'var(--card-bg)',
@@ -57,11 +58,11 @@ const Header = ({ onSignOut }) => {
       zIndex: 1000,
       overflow: 'visible'
     }}>
-      <div className="logo" style={{ display: 'flex', alignItems: 'center', height: '100%', flexShrink: 0 }}>
-        <img src={logo} alt="WanderWise" style={{ height: '80px', width: 'auto', display: 'block' }} />
+      <div className="logo" style={{ display: 'flex', alignItems: 'center', height: '100%', flexShrink: 1, minWidth: 0 }}>
+        <img src={logo} alt="WanderWise" style={{ height: '90px', width: 'auto', display: 'block' }} />
       </div>
       
-      <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '1rem', height: '100%', flexShrink: 0 }}>
+      <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', height: '100%', flexShrink: 0 }}>
         <Link to="/" title="Home" style={iconButtonStyle}>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -101,7 +102,7 @@ const Header = ({ onSignOut }) => {
           </svg>
         </button>
 
-        <div className="menu-container" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', width: '48px' }} ref={menuRef}>
+        <div className="menu-container" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', width: '40px' }} ref={menuRef}>
           <button 
             onClick={() => setIsOpen(!isOpen)}
             style={iconButtonStyle}

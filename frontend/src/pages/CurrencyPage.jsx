@@ -1,8 +1,31 @@
+/**
+ * CurrencyPage Component
+ * 
+ * Allows users to select their preferred currency for budget display.
+ * The selected currency symbol is used throughout the app and saved
+ * with generated itineraries.
+ * 
+ * Features:
+ * - Displays available currencies in a grid layout
+ * - Shows currency symbol, name, and code
+ * - Highlights the currently selected currency
+ * - Persists selection across sessions
+ * 
+ * Props:
+ * @param {object} currentCurrency - Currently selected currency { id, name, symbol }
+ * @param {function} onCurrencyChange - Callback to update the selected currency
+ */
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const CurrencyPage = ({ currentCurrency, onCurrencyChange }) => {
+  // Hook for programmatic navigation
   const navigate = useNavigate();
+  
+  /**
+   * Available currencies configuration
+   * Each currency has an id (ISO code), display name, and symbol
+   */
   const currencies = [
     { id: 'USD', name: 'US Dollar', symbol: '$' },
     { id: 'EUR', name: 'Euro', symbol: '€' },

@@ -1,8 +1,29 @@
+/**
+ * ThemePage Component
+ * 
+ * This page allows users to customize the visual appearance of the application
+ * by selecting from a variety of pre-defined color themes.
+ * 
+ * Features:
+ * - Displays a grid of theme options with color previews
+ * - Highlights the currently active theme
+ * - Persists theme selection across sessions
+ * 
+ * Props:
+ * @param {string} currentTheme - The ID of the currently active theme
+ * @param {function} onThemeChange - Callback function to update the theme
+ */
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const ThemePage = ({ currentTheme, onThemeChange }) => {
+  // Hook for programmatic navigation
   const navigate = useNavigate();
+  
+  /**
+   * Available themes configuration
+   * Each theme has an id, display name, primary color, and description
+   */
   const themes = [
     { id: 'wanderlust', name: 'Global Horizon', color: '#0EA5E9', description: 'Professional yet inspiring. Sky Blue & Amber.' },
     { id: 'mediterranean', name: 'Aegean Breeze', color: '#0891B2', description: 'Vacation-focused, relaxed. Ocean Blue & Cyan.' },

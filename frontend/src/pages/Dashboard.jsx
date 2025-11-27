@@ -1,22 +1,58 @@
+/**
+ * Dashboard Component
+ * 
+ * The main page of the application where users can generate AI-powered
+ * travel itineraries. Users input their travel preferences and the
+ * component sends a request to the backend API to generate a personalized plan.
+ * 
+ * Features:
+ * - Form for entering travel preferences (destination, duration, budget, interests)
+ * - Sends POST request to /api/generate-itinerary endpoint
+ * - Displays generated itinerary with day-by-day activities
+ * - Shows loading state during API call
+ * - Handles and displays errors
+ * 
+ * Props:
+ * @param {object} currency - The currently selected currency { id, name, symbol }
+ */
 import React, { useState } from 'react'
 
 const Dashboard = ({ currency }) => {
+  /**
+   * Form state - stores user's travel preferences
+   * These values are sent to the backend API
+   */
   const [formData, setFormData] = useState({
-    destination: '',
-    duration_days: 3,
-    budget: 1000,
-    interests: '',
-    travel_style: 'relaxed'
+    destination: '',      // Target travel destination
+    duration_days: 3,     // Number of days for the trip
+    budget: 1000,         // Total budget in selected currency
+    interests: '',        // Comma-separated list of interests
+    travel_style: 'relaxed'  // Pace of travel: relaxed, packed, or balanced
   })
+  
+  // Stores the generated itinerary returned from the API
   const [itinerary, setItinerary] = useState(null)
+  
+  // Loading state for API request
   const [loading, setLoading] = useState(false)
+  
+  // Error message if API request fails
   const [error, setError] = useState(null)
 
+  /**
+   * Handles form input changes
+   * Updates the corresponding field in formData state
+   */
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
+  /**
+   * Handles form submission
+   * Sends travel preferences to the backend API and receives generated itinerary
+   * The itinerary is automatically saved to Supabase by the backend
+   */
   const handleSubmit = async (e) => {
     e.preventDefault()
     setLoading(true)

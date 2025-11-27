@@ -48,3 +48,17 @@ def get_all_itineraries():
     except Exception as e:
         print(f"Error fetching from Supabase: {e}")
         return []
+
+def delete_itinerary(itinerary_id: int):
+    """
+    Deletes an itinerary from the database by ID.
+    """
+    if not supabase:
+        return None
+
+    try:
+        response = supabase.table("itineraries").delete().eq("id", itinerary_id).execute()
+        return response
+    except Exception as e:
+        print(f"Error deleting from Supabase: {e}")
+        return None

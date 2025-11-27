@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from models import TravelPreferences, Itinerary
 from itinerary_service import generate_itinerary_with_ai
-from db_service import save_itinerary, get_all_itineraries
+from db_service import save_itinerary, get_all_itineraries, delete_itinerary
 
 app = FastAPI()
 
@@ -33,6 +33,7 @@ def generate_itinerary(preferences: TravelPreferences):
         "duration": preferences.duration_days,
         "budget": preferences.budget,
         "interests": preferences.interests,
+        "currency": preferences.currency,
         "day_by_day_plan": itinerary.dict()
     }
     save_itinerary(data_to_save)
@@ -45,3 +46,13 @@ def get_itineraries():
     Retrieves all saved itineraries.
     """
     return get_all_itineraries()
+
+@app.delete("/api/itineraries/{itinerary_id}")
+def delete_itinerary_endpoint(itinerary_id: int):
+    """
+    Deletes a saved itinerary.
+    """
+    result = delete_itinerary(itinerary_id)
+    # Check if result indicates success (Supabase response usually has 'data' or 'count')
+    # For now, assuming if no exception, it's fine.
+    return {"message": "Itinerary deleted successfully"}

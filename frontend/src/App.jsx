@@ -6,6 +6,7 @@ import Header from './components/Header'
 import ThemePage from './pages/ThemePage'
 import CurrencyPage from './pages/CurrencyPage'
 import Dashboard from './pages/Dashboard'
+import MyTrips from './pages/MyTrips'
 import logo from './assets/WanderWise Logo.png'
 import './App.css'
 
@@ -51,6 +52,7 @@ function App() {
       <div className="container">
         <Routes>
           <Route path="/" element={<Dashboard currency={currency} />} />
+          <Route path="/my-trips" element={<MyTrips />} />
           <Route path="/themes" element={<ThemePage currentTheme={theme} onThemeChange={setTheme} />} />
           <Route path="/currency" element={<CurrencyPage currentCurrency={currency} onCurrencyChange={setCurrency} />} />
           <Route path="*" element={<Navigate to="/" />} />

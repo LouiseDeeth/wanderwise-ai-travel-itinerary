@@ -114,3 +114,19 @@ def delete_itinerary_endpoint(itinerary_id: int):
     """
     result = delete_itinerary(itinerary_id)
     return {"message": "Itinerary deleted successfully"}
+
+from weather_service import get_weather_forecast, get_exchange_rate
+
+@app.get("/api/weather/{city}")
+def get_weather(city: str):
+    """
+    Get current weather for a city.
+    """
+    return {"weather": get_weather_forecast(city)}
+
+@app.get("/api/exchange-rate")
+def get_rate(base: str, target: str):
+    """
+    Get exchange rate between two currencies.
+    """
+    return {"rate": get_exchange_rate(base, target)}

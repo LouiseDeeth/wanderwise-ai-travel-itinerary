@@ -38,6 +38,9 @@ const Dashboard = ({ currency }) => {
   
   // Error message if API request fails
   const [error, setError] = useState(null)
+  
+  // Weather state
+  const [weather, setWeather] = useState(null)
 
   /**
    * Handles form input changes
@@ -47,6 +50,18 @@ const Dashboard = ({ currency }) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
   }
+
+  const fetchWeather = async (city) => {
+    try {
+      const response = await fetch(`/api/weather/${city}`);
+      if (response.ok) {
+        const data = await response.json();
+        setWeather(data.weather);
+      }
+    } catch (err) {
+      console.error("Failed to fetch weather", err);
+    }
+  };
 
   /**
    * Handles form submission
@@ -58,8 +73,12 @@ const Dashboard = ({ currency }) => {
     setLoading(true)
     setError(null)
     setItinerary(null)
+    setWeather(null)
 
     try {
+      // Fetch weather in parallel
+      fetchWeather(formData.destination);
+
       const response = await fetch('/api/generate-itinerary', {
         method: 'POST',
         headers: {
@@ -160,6 +179,17 @@ const Dashboard = ({ currency }) => {
       {itinerary && (
         <div className="result">
           <h2>{itinerary.trip_title}</h2>
+          {weather && (
+            <div className="weather-info" style={{ 
+              background: 'var(--card-bg)', 
+              padding: '1rem', 
+              borderRadius: '8px', 
+              marginBottom: '1rem',
+              border: '1px solid var(--primary-color)'
+            }}>
+              <strong>🌤️ Live Weather Update:</strong> {weather}
+            </div>
+          )}
           <p><strong>Total Estimated Cost:</strong> {itinerary.total_estimated_cost}</p>
           
           <div className="days">

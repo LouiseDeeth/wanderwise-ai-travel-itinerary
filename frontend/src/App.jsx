@@ -7,7 +7,6 @@ import ThemePage from './pages/ThemePage'
 import CurrencyPage from './pages/CurrencyPage'
 import Dashboard from './pages/Dashboard'
 import MyTrips from './pages/MyTrips'
-import logo from './assets/WanderWise Logo.png'
 import './App.css'
 
 function App() {
@@ -38,12 +37,7 @@ function App() {
   }
 
   if (!session) {
-    return (
-      <div className="container">
-        <img src={logo} alt="WanderWise" style={{ maxWidth: '300px', marginBottom: '2rem' }} />
-        <Auth />
-      </div>
-    )
+    return <Auth />
   }
 
   return (

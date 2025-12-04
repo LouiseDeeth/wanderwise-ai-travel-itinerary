@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import logo from '../assets/WanderWise Logo.png';
+import logo from '../assets/WanderWise Logo1.png';
 
 const Header = ({ onSignOut }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,8 +58,10 @@ const Header = ({ onSignOut }) => {
       zIndex: 1000,
       overflow: 'visible'
     }}>
-      <div className="logo" style={{ display: 'flex', alignItems: 'center', height: '100%', flexShrink: 1, minWidth: 0 }}>
-        <img src={logo} alt="WanderWise" style={{ height: '90px', width: 'auto', display: 'block' }} />
+      <div className="header-logo-container" style={{ display: 'flex', alignItems: 'center', height: '100%', flexShrink: 1, minWidth: 0 }}>
+        <Link to="/" style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+          <img src={logo} alt="WanderWise" style={{ height: '90px', width: 'auto', display: 'block' }} />
+        </Link>
       </div>
       
       <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', height: '100%', flexShrink: 0 }}>
@@ -146,7 +148,7 @@ const Header = ({ onSignOut }) => {
                   width: '100%'
                 }}
               >
-                Change Currency
+                Set Currency
               </button>
               <button 
                 onClick={() => {

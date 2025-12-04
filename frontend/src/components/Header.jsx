@@ -18,7 +18,7 @@ const Header = ({ onSignOut }) => {
     border: 'none',
     background: 'transparent',
     borderRadius: '50%',
-    color: 'var(--text-color)',
+    color: 'white',
     cursor: 'pointer',
     flexShrink: 0,
     textDecoration: 'none',
@@ -39,25 +39,7 @@ const Header = ({ onSignOut }) => {
   }, []);
 
   return (
-    <div className="header" style={{ 
-      position: 'sticky',
-      top: 0,
-      left: 0,
-      right: 0,
-      display: 'flex', 
-      justifyContent: 'space-between', 
-      alignItems: 'center', 
-      padding: '0 1rem',
-      height: '80px',
-      width: '100%',
-      minWidth: 0,
-      margin: 0,
-      boxSizing: 'border-box',
-      backgroundColor: 'var(--card-bg)',
-      borderBottom: '1px solid #e5e7eb',
-      zIndex: 1000,
-      overflow: 'visible'
-    }}>
+    <div className="header">
       <div className="header-logo-container" style={{ display: 'flex', alignItems: 'center', height: '100%', flexShrink: 1, minWidth: 0 }}>
         <Link to="/" style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
           <img src={logo} alt="WanderWise" style={{ height: '90px', width: 'auto', display: 'block' }} />

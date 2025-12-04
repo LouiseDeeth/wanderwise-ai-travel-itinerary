@@ -167,7 +167,6 @@ npm run dev
 3. **Supabase Currency Column**: Required manual addition in Supabase dashboard (completed)
 
 ### Future Improvements
-- Add user authentication (sign in/sign out functionality)
 - Implement semantic search in RAG using vector embeddings
 - Add the search functionality in the header
 - Export itineraries to PDF

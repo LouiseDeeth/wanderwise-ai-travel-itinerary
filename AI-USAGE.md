@@ -82,7 +82,7 @@ might not have prioritized otherwise, making the itinerary more unique.
 
 ## 3. Advanced Technique Implementation
 
-**I implemented:** ☐ MCP (Model Context Protocol)  ✅ RAG (Retrieval-Augmented Generation)
+**I implemented:** ✅ MCP (Model Context Protocol)  ✅ RAG (Retrieval-Augmented Generation)
 
 **I used this technique:** ☐ For Development (to help me code)  ✅ In My App (as a user feature)
 
@@ -92,7 +92,22 @@ might not have prioritized otherwise, making the itinerary more unique.
 
 **⚠️ Only complete this section if you implemented MCP**
 
-*(Section skipped as RAG was implemented)*
+**1. What MCP Server did you use?**
+I built a custom MCP server using the `mcp` Python SDK (FastMCP).
+
+**2. How did you use it?**
+I created a server (`backend/mcp_server.py`) that exposes three powerful tools:
+1.  `get_travel_tips`: Accesses my application's unique RAG knowledge base.
+2.  `get_weather_forecast`: Fetches real-time weather data for any city.
+3.  `get_exchange_rate`: Retrieves live currency exchange rates.
+
+**3. Why is this useful?**
+This allows any MCP-compliant AI agent (like Claude Desktop or an IDE assistant) to connect to my running application and query its curated travel data directly, as well as get live environmental data to help plan trips (e.g., checking if it's raining in Paris or what the EUR/USD rate is).
+
+**4. Implementation Details:**
+- **File:** `backend/mcp_server.py`
+- **Tools:** `get_travel_tips`, `get_weather_forecast`, `get_exchange_rate`
+- **Function:** Wraps RAG logic and external APIs (wttr.in, open.er-api.com) to serve them over the Model Context Protocol.
 
 ---
 

@@ -10,6 +10,7 @@ sleep 1
 
 # Start backend
 echo "Starting backend server..."
+source .venv/bin/activate
 cd backend
 nohup uvicorn main:app --reload --host 0.0.0.0 --port 8000 > backend.log 2>&1 &
 cd ..

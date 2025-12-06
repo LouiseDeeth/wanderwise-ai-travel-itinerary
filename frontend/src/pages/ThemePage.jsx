@@ -39,7 +39,7 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
 
   return (
     <div className="theme-page">
-      <h2>Choose Your Theme</h2>
+      <h1 className="page-title">Choose Your Theme</h1>
       <div className="theme-grid" style={{ display: 'grid', gap: '0.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', marginTop: '1rem' }}>
         {themes.map((theme) => (
           <div 
@@ -67,7 +67,6 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
           </div>
         ))}
       </div>
-      <button onClick={() => navigate('/')} style={{ marginTop: '2rem', maxWidth: '200px' }}>Back to Home</button>
     </div>
   );
 };

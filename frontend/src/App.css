@@ -146,6 +146,22 @@ button:hover {
   box-shadow: 0 8px 24px rgba(0,0,0,0.2);
 }
 
+/* Reset styles for icon buttons in header */
+.icon-btn {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin-top: 0 !important;
+}
+
+.icon-btn:hover {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
 /* =========================================
    Itinerary Results
    ========================================= */
@@ -911,3 +927,103 @@ button:hover {
     font-size: 0.95rem;
   }
 }
+
+/* =========================================
+   Currency Page Styles
+   ========================================= */
+.currency-wrapper {
+  max-width: 430px;
+  margin: 0 auto;
+  padding: 0 1rem 1rem 1rem;
+}
+
+.currency-container {
+  padding: 0;
+  text-align: center;
+  color: white;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.page-title {
+  margin-top: -1rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.currency-card {
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  padding: 1rem;
+  margin: 0.4rem 0;
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+}
+
+.currency-card h2 {
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.currency-card p {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  margin-bottom: 0.5rem;
+}
+
+.currency-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.exchange-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.exchange-btn {
+  background: linear-gradient(90deg, #23aaff, #3ed6b5);
+  color: white;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+.currency-tile {
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  text-align: center;
+  padding: 0.5rem 0.2rem;
+  transition: all 0.2s;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.currency-tile:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.currency-tile.active {
+  border: 2px solid white;
+  box-shadow: 0 0 8px rgba(255,255,255,0.4);
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+

@@ -22,7 +22,8 @@ const Header = ({ onSignOut }) => {
     cursor: 'pointer',
     flexShrink: 0,
     textDecoration: 'none',
-    boxSizing: 'border-box'
+    boxSizing: 'border-box',
+    outline: 'none'
   };
 
   useEffect(() => {
@@ -46,14 +47,14 @@ const Header = ({ onSignOut }) => {
         </Link>
       </div>
       
-      <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', height: '100%', flexShrink: 0 }}>
+      <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', height: '100%', flexShrink: 0 }}>
         <Link to="/" title="Home" style={iconButtonStyle}>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
         </Link>
-        <Link to="/my-trips" title="My Trips" style={{ ...iconButtonStyle, opacity: 0.7 }}>
+        <Link to="/my-trips" title="My Trips" style={iconButtonStyle}>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
@@ -62,12 +63,13 @@ const Header = ({ onSignOut }) => {
 
         <button 
           className="icon-btn" 
+          onClick={() => navigate('/currency')}
           style={iconButtonStyle}
-          aria-label="Search"
+          aria-label="Currency"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
           </svg>
         </button>
 
@@ -86,8 +88,9 @@ const Header = ({ onSignOut }) => {
           </svg>
         </button>
 
-        <div className="menu-container" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', width: '40px' }} ref={menuRef}>
+        <div className="menu-container" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', width: '45px' }} ref={menuRef}>
           <button 
+            className="icon-btn"
             onClick={() => setIsOpen(!isOpen)}
             style={iconButtonStyle}
             aria-label="User Menu"
@@ -113,25 +116,6 @@ const Header = ({ onSignOut }) => {
               flexDirection: 'column',
               overflow: 'hidden'
             }}>
-              <button 
-                onClick={() => {
-                  setIsOpen(false);
-                  navigate('/currency');
-                }}
-                style={{ 
-                  background: 'none', 
-                  color: 'var(--text-color)', 
-                  textAlign: 'left',
-                  border: 'none',
-                  borderRadius: 0,
-                  borderBottom: '1px solid #e5e7eb',
-                  padding: '1rem',
-                  margin: 0,
-                  width: '100%'
-                }}
-              >
-                Set Currency
-              </button>
               <button 
                 onClick={() => {
                   setIsOpen(false);

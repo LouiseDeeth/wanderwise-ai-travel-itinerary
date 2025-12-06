@@ -108,6 +108,7 @@ const Dashboard = ({ currency }) => {
 
   return (
     <div className="dashboard">
+      <h1 className="page-title">Plan Your Trip</h1>
       <div className="card">
         <form onSubmit={handleSubmit}>
           <div className="form-group">

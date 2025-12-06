@@ -76,7 +76,7 @@ const MyTrips = () => {
 
   return (
     <div className="my-trips-page" style={{ width: '100%', maxWidth: '800px', margin: '0 auto', padding: '2rem', boxSizing: 'border-box' }}>
-      <h1 style={{ textAlign: 'center' }}>My Trips</h1>
+      <h1 className="page-title">My Trips</h1>
       {trips.length === 0 ? (
         <p>No trips saved yet. Go create one!</p>
       ) : (

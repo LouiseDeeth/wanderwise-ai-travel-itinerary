@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import logo from '../assets/WanderWise Logo1.png';
 
 const Header = ({ onSignOut }) => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const menuRef = useRef(null);
 
   const iconButtonStyle = {
@@ -23,8 +24,18 @@ const Header = ({ onSignOut }) => {
     flexShrink: 0,
     textDecoration: 'none',
     boxSizing: 'border-box',
-    outline: 'none'
+    outline: 'none',
+    transition: 'transform 0.2s ease'
   };
+
+  const getActiveStyle = (path) => {
+    return location.pathname === path ? { 
+      transform: 'scale(1.3)', 
+      fontWeight: 'bold',
+      filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.8))'
+    } : {};
+  };
+
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -48,35 +59,33 @@ const Header = ({ onSignOut }) => {
       </div>
       
       <div className="nav-actions" style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', height: '100%', flexShrink: 0 }}>
-        <Link to="/" title="Home" style={iconButtonStyle}>
+        <Link to="/" title="Home" style={{ ...iconButtonStyle, ...getActiveStyle('/') }}>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
             <polyline points="9 22 9 12 15 12 15 22"></polyline>
           </svg>
         </Link>
-        <Link to="/my-trips" title="My Trips" style={iconButtonStyle}>
+        <Link to="/my-trips" title="My Trips" style={{ ...iconButtonStyle, ...getActiveStyle('/my-trips') }}>
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
           </svg>
         </Link>
 
-        <button 
-          className="icon-btn" 
-          onClick={() => navigate('/currency')}
-          style={iconButtonStyle}
+        <Link 
+          to="/currency"
+          style={{ ...iconButtonStyle, ...getActiveStyle('/currency') }}
           aria-label="Currency"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="12" y1="1" x2="12" y2="23"></line>
             <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
           </svg>
-        </button>
+        </Link>
 
-        <button 
-          className="icon-btn" 
-          onClick={() => navigate('/themes')}
-          style={iconButtonStyle}
+        <Link 
+          to="/themes"
+          style={{ ...iconButtonStyle, ...getActiveStyle('/themes') }}
           aria-label="Themes"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -86,7 +95,7 @@ const Header = ({ onSignOut }) => {
             <circle cx="6.5" cy="12.5" r="2.5"></circle>
             <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
           </svg>
-        </button>
+        </Link>
 
         <div className="menu-container" style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%', width: '45px' }} ref={menuRef}>
           <button 

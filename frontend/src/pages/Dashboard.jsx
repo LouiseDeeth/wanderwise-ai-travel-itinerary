@@ -108,7 +108,10 @@ const Dashboard = ({ currency }) => {
 
   return (
     <div className="dashboard">
-      <h1 className="page-title">Plan Your Trip</h1>
+      <h1 className="page-title" style={{ marginBottom: '0.5rem' }}>Plan Your Adventure</h1>
+      <p style={{ textAlign: 'center', color: 'white', marginBottom: '1rem', opacity: 0.9, maxWidth: '600px', margin: '0 auto 1rem auto' }}>
+        Enter your travel preferences below and let AI create your perfect itinerary.
+      </p>
       <div className="card">
         <form onSubmit={handleSubmit}>
           <div className="form-group">

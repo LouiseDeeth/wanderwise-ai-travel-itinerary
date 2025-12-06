@@ -136,7 +136,11 @@
   --bg-color: #0F172A;           
   --text-color: #F1F5F9;       
   --card-bg: #1E293B;          
-  --input-bg: #334155;          
+  --input-bg: #334155;
+  
+  /* Custom gradient for dark mode background */
+  --bg-gradient-start: #0f172a;
+  --bg-gradient-end: #1e1b4b;
 }
 
 /* =========================================

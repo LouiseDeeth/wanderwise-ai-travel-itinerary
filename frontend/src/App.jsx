@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import { supabase } from './supabaseClient'
-import Auth from './Auth'
+import SignIn from './pages/SignIn'
 import Header from './components/Header'
 import ThemePage from './pages/ThemePage'
 import CurrencyPage from './pages/CurrencyPage'
@@ -52,7 +52,13 @@ function App() {
   }
 
   if (!session) {
-    return <Auth />
+    return (
+      <Router>
+        <Routes>
+          <Route path="*" element={<SignIn />} />
+        </Routes>
+      </Router>
+    )
   }
 
   return (

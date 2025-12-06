@@ -319,7 +319,7 @@ button:hover {
 
 
 /* =========================================
-   Login Page Redesign (Glassmorphism)
+   Login Page Redesign (Teal Theme)
    ========================================= */
 .signin-glass {
   min-height: 100vh;
@@ -327,10 +327,13 @@ button:hover {
   align-items: center;
   justify-content: center;
   position: relative;
-  background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+  background: linear-gradient(180deg, #0ea5e9, #059669);
+  background-size: cover;
+  background-attachment: fixed;
   overflow: hidden;
 }
 
+/* Animated background elements */
 .signin-glass::before {
   content: '';
   position: absolute;
@@ -406,44 +409,188 @@ button:hover {
   66% { transform: translate(-20px, 20px) scale(0.9); }
 }
 
-/* Glass card */
+/* Glass card - Dark Teal Theme */
 .glass-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 400px;
   margin: 2rem;
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(30px) saturate(180%);
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  border-radius: 28px;
-  padding: 3rem 2.5rem;
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: linear-gradient(180deg, #00695c 0%, #004d40 100%); /* Deep Emerald/Teal */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   z-index: 1;
   position: relative;
-  animation: floatIn 0.8s ease;
+  color: white;
 }
 
-@keyframes floatIn {
-  from {
-    opacity: 0;
-    transform: translateY(50px) scale(0.9);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+.glass-card .card-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
 }
 
-.glass-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+.glass-card .logo {
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: rotate 20s linear infinite;
+  font-size: unset;
+  filter: brightness(0) invert(1) drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+  width: 120px !important;
+}
+
+.glass-card h1 {
+  font-size: 2.25rem;
+  color: white;
+  margin-bottom: 0.25rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  text-shadow: none;
+}
+
+.glass-card .tagline {
+  color: rgba(255, 255, 255, 0.9);
+  font-style: italic;
+  font-size: 1.1rem;
+  margin-bottom: 0;
+  text-shadow: none;
+  font-weight: 400;
+}
+
+.glass-card .card-body {
+  text-align: left; /* Ensure body content is left aligned */
+}
+
+.glass-card .card-body h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+  color: white;
+  text-shadow: none;
+}
+
+.glass-card .subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+/* Form Styles within Glass Card */
+.glass-card .form-group {
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.glass-card .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: none;
+}
+
+.glass-card .form-group input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: #012e28; /* Very dark green/black */
+  border: 1px solid #0f5148;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.glass-card .form-group input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.glass-card .form-group input:focus {
+  outline: none;
+  border-color: #2dd4bf;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.2);
+  background: #012e28;
+}
+
+.glass-card .forgot-password {
+  text-align: right;
+  margin-top: 0.5rem;
+}
+
+.glass-card .forgot-password a {
+  color: rgba(255, 255, 255, 1);
+  font-size: 0.8rem;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.glass-card .forgot-password a:hover {
+  text-decoration: underline;
+}
+
+/* Buttons within Glass Card */
+.glass-card .btn-primary {
+  background: white;
+  color: #00695c; /* Teal text */
+  border: none;
+  font-weight: 700;
+  margin-top: 1.5rem;
+  padding: 0.875rem;
+  border-radius: 12px; /* Reduced rounding */
+  font-size: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.glass-card .btn-primary:hover:not(:disabled) {
+  background: #f0fdfa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.glass-card .divider {
+  margin: 1.5rem 0;
+}
+
+.glass-card .divider::before, 
+.glass-card .divider::after {
+  background: rgba(255, 255, 255, 0.4);
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+}
+
+.glass-card .divider span {
+  color: white;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.glass-card .btn-google {
+  background: #e2e8f0;
+  color: #1e293b;
+  border: none;
+  font-weight: 600;
+  padding: 0.875rem;
+  border-radius: 8px;
+}
+
+.glass-card .btn-google:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.glass-card .signup-link {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.glass-card .signup-link a {
+  color: white;
+  font-weight: 800;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+.glass-card .signup-link a:hover {
+  text-decoration: underline;
 }
 
 /* Header */

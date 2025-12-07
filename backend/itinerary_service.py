@@ -22,11 +22,11 @@ from models import TravelPreferences, Itinerary, ItineraryDay, Activity
 import os
 import json
 import google.generativeai as genai
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 from rag_service import retrieve_context
 
-# Load environment variables
-load_dotenv()
+# Load environment variables from the nearest .env (supports root-level files)
+load_dotenv(find_dotenv())
 
 # Configure Google Gemini AI with API key from environment
 if os.getenv("GEMINI_API_KEY"):

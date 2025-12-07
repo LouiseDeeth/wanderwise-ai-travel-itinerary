@@ -16,10 +16,8 @@
  * @param {function} onCurrencyChange - Callback to update the selected currency
  */
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 
 const CurrencyPage = ({ currentCurrency, onCurrencyChange }) => {
-  const navigate = useNavigate();
   const [fromCurrency, setFromCurrency] = useState('USD');
   const [toCurrency, setToCurrency] = useState('EUR');
   

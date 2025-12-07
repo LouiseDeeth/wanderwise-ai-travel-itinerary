@@ -451,3 +451,18 @@ button:focus-visible {
     padding: 1.5rem 1rem 0.5rem;
   }
 }
+
+/* Prevent input boxes from changing color on autofill */
+input:-webkit-autofill {
+  background-color: transparent !important;
+  box-shadow: 0 0 0px 1000px transparent inset !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+/* Ensure consistent styling for focus and hover states */
+input:focus,
+input:hover {
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}

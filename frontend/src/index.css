@@ -213,3 +213,241 @@ button:focus-visible {
     background-color: var(--bg-color);
   }
 }
+
+/* =========================================
+   Theme Page Styles
+   ========================================= */
+.theme-page-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+  padding-bottom: 3rem;
+}
+
+/* Header Section */
+.theme-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+  background: white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 2px solid var(--primary-color, #0EA5E9);
+  border-radius: 8px;
+  color: var(--primary-color, #0EA5E9);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.back-btn:hover {
+  background: var(--primary-color, #0EA5E9);
+  color: white;
+  transform: translateX(-3px);
+}
+
+.back-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-page-title {
+  font-size: 1.75rem;
+  margin: 0;
+  color: #1E293B;
+  flex: 1;
+  text-align: center;
+  font-weight: 700;
+}
+
+.header-spacer {
+  width: 100px;
+}
+
+/* Subtitle */
+.theme-subtitle {
+  text-align: center;
+  padding: 2rem 2rem 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  font-size: 1.05rem;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* Theme Grid */
+.theme-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Theme Card */
+.theme-card {
+  background: rgba(255, 255, 255, 0.95);
+  border: 3px solid transparent;
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.theme-card:hover {
+  background: white;
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.theme-card.active {
+  border-color: var(--primary-color, #0EA5E9);
+  background: white;
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.25);
+}
+
+/* Color Preview */
+.color-preview {
+  margin-bottom: 1.25rem;
+}
+
+.color-bar {
+  display: flex;
+  gap: 0.3rem;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.color-swatch {
+  flex: 1;
+  transition: all 0.3s ease;
+}
+
+/* Animated color bars on hover */
+.theme-card:hover .color-swatch:nth-child(1) {
+  transform: translateY(-3px);
+  transition-delay: 0.05s;
+}
+
+.theme-card:hover .color-swatch:nth-child(2) {
+  transform: translateY(-3px);
+  transition-delay: 0.1s;
+}
+
+.theme-card:hover .color-swatch:nth-child(3) {
+  transform: translateY(-3px);
+  transition-delay: 0.15s;
+}
+
+/* Theme Info */
+.theme-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+  color: #1E293B;
+}
+
+.theme-description {
+  font-size: 0.95rem;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Active Badge */
+.active-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 1rem;
+  background: var(--primary-color, #0EA5E9);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(14, 165, 233, 0.4);
+  z-index: 10;
+}
+
+.active-badge svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Responsive Design */
+@media (min-width: 768px) {
+  .theme-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .theme-grid {
+    padding: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .theme-header {
+    padding: 1rem;
+  }
+
+  .back-btn span {
+    display: none;
+  }
+
+  .back-btn {
+    padding: 0.5rem;
+    width: 40px;
+    justify-content: center;
+  }
+
+  .theme-page-title {
+    font-size: 1.3rem;
+  }
+
+  .header-spacer {
+    width: 40px;
+  }
+
+  .theme-grid {
+    padding: 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .color-bar {
+    height: 60px;
+  }
+
+  .theme-card {
+    padding: 1.25rem;
+  }
+
+  .theme-subtitle {
+    font-size: 0.95rem;
+    padding: 1.5rem 1rem 0.5rem;
+  }
+}

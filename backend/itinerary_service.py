@@ -10,7 +10,7 @@ Functions:
     generate_itinerary_with_ai: Main function that calls Gemini API with RAG context
 
 AI Integration:
-    - Model: Google Gemini 2.0 Flash
+    - Model: Google Gemini 1.5 Flash
     - Context: RAG-enhanced prompts with local travel knowledge
     - Output: Structured JSON parsed into Pydantic models
 
@@ -32,20 +32,40 @@ load_dotenv(find_dotenv())
 if os.getenv("GEMINI_API_KEY"):
     genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
 
+def list_available_models():
+    """Debug: List all available Gemini models"""
+    try:
+        print("\n" + "="*60)
+        print("🔍 CHECKING AVAILABLE GEMINI MODELS:")
+        print("="*60)
+        model_count = 0
+        for m in genai.list_models():
+            if 'generateContent' in m.supported_generation_methods:
+                print(f"✓ {m.name}")
+                model_count += 1
+        print("="*60)
+        print(f"Found {model_count} models that support generateContent")
+        print("="*60 + "\n")
+    except Exception as e:
+        print(f"❌ Could not list models: {e}")
+
+# Call it to see available models on startup
+list_available_models()
+
 def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
     """
     Generates a mock itinerary based on preferences.
     Used when no API key is available or for testing.
     """
-    # ...existing code...
     # Mock logic to vary the output slightly based on input
     activities = []
+    
     if "food" in prefs.interests:
         activities.append(Activity(
             time="12:00 PM",
             description=f"Lunch at a famous local restaurant in {prefs.destination}",
             location=f"Downtown {prefs.destination}",
-            estimated_cost=f"{prefs.currency}{prefs.currency}"
+            estimated_cost=f"{prefs.currency}25"
         ))
     
     if "history" in prefs.interests:
@@ -53,7 +73,7 @@ def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
             time="10:00 AM",
             description=f"Visit the historic museum of {prefs.destination}",
             location=f"Old Town {prefs.destination}",
-            estimated_cost=f"{prefs.currency}"
+            estimated_cost=f"{prefs.currency}15"
         ))
         
     # Fill in a default activity if empty
@@ -61,7 +81,7 @@ def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
         activities.append(Activity(
             time="10:00 AM",
             description=f"Explore the city center of {prefs.destination}",
-            location=f"City Center",
+            location="City Center",
             estimated_cost="Free"
         ))
 
@@ -69,7 +89,7 @@ def generate_mock_itinerary(prefs: TravelPreferences) -> Itinerary:
     for i in range(1, prefs.duration_days + 1):
         days.append(ItineraryDay(
             day_number=i,
-            activities=activities # Repeating for now
+            activities=activities  # Repeating for now
         ))
 
     return Itinerary(
@@ -84,7 +104,7 @@ def generate_itinerary_with_ai(prefs: TravelPreferences) -> Itinerary:
     """
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key or api_key == "your_gemini_key_here":
-        print("No Gemini API key found, using mock data.")
+        print("⚠️  No Gemini API key found, using mock data.")
         return generate_mock_itinerary(prefs)
 
     # Retrieve relevant context using RAG
@@ -120,20 +140,45 @@ def generate_itinerary_with_ai(prefs: TravelPreferences) -> Itinerary:
     }}
     """
 
-    try:
-        # Use gemini-2.0-flash as found in available models
-        model = genai.GenerativeModel('gemini-2.0-flash')
-        response = model.generate_content(prompt)
-        
-        # Extract JSON from response (Gemini sometimes wraps it in markdown blocks)
-        content = response.text
-        if "```json" in content:
-            content = content.split("```json")[1].split("```")[0]
-        elif "```" in content:
-            content = content.split("```")[1].split("```")[0]
+    # Try multiple model names in order of preference
+    model_names = [
+        'gemini-1.5-flash',
+        'gemini-1.5-flash-latest',
+        'gemini-1.5-pro',
+        'gemini-1.5-pro-latest',
+        'gemini-pro',
+        'models/gemini-1.5-flash',
+        'models/gemini-1.5-flash-latest',
+        'models/gemini-pro'
+    ]
+
+    for model_name in model_names:
+        try:
+            print(f"🔄 Attempting to use model: {model_name}")
+            model = genai.GenerativeModel(model_name)
+            response = model.generate_content(prompt)
             
-        data = json.loads(content)
-        return Itinerary(**data)
-    except Exception as e:
-        print(f"Error generating itinerary with Gemini: {e}")
-        return generate_mock_itinerary(prefs)
+            # Extract JSON from response (Gemini sometimes wraps it in markdown blocks)
+            content = response.text
+            if "```json" in content:
+                content = content.split("```json")[1].split("```")[0]
+            elif "```" in content:
+                content = content.split("```")[1].split("```")[0]
+                
+            data = json.loads(content.strip())
+            print(f"✅ Successfully generated itinerary using {model_name}")
+            return Itinerary(**data)
+            
+        except Exception as e:
+            error_msg = str(e)
+            if "404" in error_msg or "not found" in error_msg.lower():
+                print(f"❌ Model {model_name} not available: {error_msg[:100]}")
+                continue  # Try next model
+            else:
+                # For other errors (like quota), log and fall back to mock
+                print(f"⚠️  Error with {model_name}: {error_msg[:200]}")
+                break  # Don't try other models for non-404 errors
+    
+    # If all models failed, use mock data
+    print("⚠️  All Gemini models failed or unavailable, using enhanced mock data")
+    return generate_mock_itinerary(prefs)

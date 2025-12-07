@@ -51,60 +51,58 @@ const Dashboard = ({ currency }) => {
     setFormData(prev => ({ ...prev, [name]: value }))
   }
 
-  const fetchWeather = async (city) => {
-    try {
-      const response = await fetch(`/api/weather/${city}`);
-      if (response.ok) {
-        const data = await response.json();
-        setWeather(data.weather);
-      }
-    } catch (err) {
-      console.error("Failed to fetch weather", err);
-    }
-  };
-
   /**
    * Handles form submission
    * Sends travel preferences to the backend API and receives generated itinerary
    * The itinerary is automatically saved to Supabase by the backend
    */
   const handleSubmit = async (e) => {
-    e.preventDefault()
-    setLoading(true)
-    setError(null)
-    setItinerary(null)
-    setWeather(null)
+  e.preventDefault()
+  setLoading(true)
+  setError(null)
+  setItinerary(null)
+  setWeather(null)
 
-    try {
-      // Fetch weather in parallel
-      fetchWeather(formData.destination);
+  try {
+    // Prepare request body
+    const requestBody = {
+      ...formData,
+      interests: formData.interests.split(',').map(i => i.trim()).filter(i => i),
+      duration_days: parseInt(formData.duration_days),
+      budget: parseFloat(formData.budget),
+      currency: currency.symbol
+    };
 
-      const response = await fetch('/api/generate-itinerary', {
+    // Make BOTH requests in parallel and wait for both
+    const [itineraryResponse, weatherResponse] = await Promise.all([
+      fetch('/api/generate-itinerary', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          ...formData,
-          interests: formData.interests.split(',').map(i => i.trim()),
-          duration_days: parseInt(formData.duration_days),
-          budget: parseFloat(formData.budget),
-          currency: currency.symbol
-        }),
-      })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(requestBody),
+      }),
+      fetch(`/api/weather/${formData.destination}`)
+    ]);
 
-      if (!response.ok) {
-        throw new Error('Failed to generate itinerary')
-      }
-
-      const data = await response.json()
-      setItinerary(data)
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setLoading(false)
+    // Handle itinerary
+    if (!itineraryResponse.ok) {
+      throw new Error('Failed to generate itinerary');
     }
+    const itineraryData = await itineraryResponse.json();
+
+    // Handle weather
+    if (weatherResponse.ok) {
+      const weatherData = await weatherResponse.json();
+      setWeather(weatherData.weather);
+    }
+
+    setItinerary(itineraryData);
+
+  } catch (err) {
+    setError(err.message);
+  } finally {
+    setLoading(false);
   }
+}
 
   return (
     <div className="dashboard">
@@ -127,8 +125,9 @@ const Dashboard = ({ currency }) => {
           </div>
 
           <div className="form-group">
-            <label>Duration (days):</label>
+            <label htmlFor="duration_days">Duration (days):</label>
             <input
+              id="duration_days"
               type="number"
               name="duration_days"
               value={formData.duration_days}
@@ -136,6 +135,7 @@ const Dashboard = ({ currency }) => {
               min="1"
               max="14"
               required
+              aria-label="Duration in days"
             />
           </div>
 

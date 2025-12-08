@@ -1,12 +1,31 @@
+/**
+ * Header Component
+ * 
+ * The main navigation bar for the application.
+ * 
+ * Features:
+ * - Responsive navigation menu
+ * - Links to Dashboard, My Trips, Currency, and Theme settings
+ * - Sign out functionality
+ * - Active route highlighting
+ * - Click-outside detection for mobile menu
+ * 
+ * Props:
+ * @param {function} onSignOut - Callback function to handle user sign out
+ */
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import logo from '../assets/WanderWise Logo1.png';
 
 const Header = ({ onSignOut }) => {
+  // State for mobile menu toggle
   const [isOpen, setIsOpen] = useState(false);
+  
+  // Hooks for routing and DOM references
   const location = useLocation();
   const menuRef = useRef(null);
 
+  // Inline styles for icon buttons to ensure consistency
   const iconButtonStyle = {
     display: 'flex',
     alignItems: 'center',
@@ -27,6 +46,10 @@ const Header = ({ onSignOut }) => {
     transition: 'transform 0.2s ease'
   };
 
+  /**
+   * Returns style object for active navigation items
+   * Scales up and adds glow effect to the active icon
+   */
   const getActiveStyle = (path) => {
     return location.pathname === path ? { 
       transform: 'scale(1.3)', 
@@ -35,7 +58,9 @@ const Header = ({ onSignOut }) => {
     } : {};
   };
 
-
+  /**
+   * Effect to handle clicking outside the mobile menu to close it
+   */
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (menuRef.current && !menuRef.current.contains(event.target)) {

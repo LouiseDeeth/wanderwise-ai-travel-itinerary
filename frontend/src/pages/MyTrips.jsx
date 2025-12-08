@@ -13,6 +13,10 @@ const MyTrips = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    /**
+     * Fetches all saved itineraries from the backend API.
+     * Updates state with the retrieved data or error message.
+     */
     const fetchTrips = async () => {
       try {
         const response = await fetch('/api/itineraries');
@@ -29,6 +33,13 @@ const MyTrips = () => {
     fetchTrips();
   }, []);
 
+  /**
+   * Deletes a specific itinerary by ID.
+   * Prompts for confirmation before sending DELETE request.
+   * Updates local state to remove the deleted trip from the UI.
+   * 
+   * @param {number} id - The ID of the itinerary to delete
+   */
   const deleteTrip = async (id) => {
     if (!window.confirm('Are you sure you want to delete this trip?')) return;
     

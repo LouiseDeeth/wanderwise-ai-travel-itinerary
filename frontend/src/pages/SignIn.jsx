@@ -1,15 +1,35 @@
+/**
+ * SignIn Component
+ * 
+ * Handles user authentication for the application.
+ * Supports email/password login and Google OAuth.
+ * 
+ * Features:
+ * - Email/Password authentication via Supabase
+ * - Google OAuth integration
+ * - Error handling and display
+ * - Loading states
+ * - Animated background elements
+ */
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import logo from '../assets/WanderWise Logo2.png';
 
 function SignIn() {
+  // Form state
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  
+  // UI state
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  
   const navigate = useNavigate();
 
+  /**
+   * Handles email/password sign in submission
+   */
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
@@ -31,6 +51,9 @@ function SignIn() {
     }
   };
 
+  /**
+   * Initiates Google OAuth sign in flow
+   */
   const handleGoogleSignIn = async () => {
     try {
       const { error } = await supabase.auth.signInWithOAuth({

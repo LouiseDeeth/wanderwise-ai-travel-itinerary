@@ -142,14 +142,13 @@ def generate_itinerary_with_ai(prefs: TravelPreferences) -> Itinerary:
 
     # Try multiple model names in order of preference
     model_names = [
+        'models/gemini-2.5-flash',
+        'models/gemini-2.0-flash',
+        'models/gemini-2.0-flash-exp',
+        'gemini-2.5-flash',
+        'gemini-2.0-flash',
         'gemini-1.5-flash',
-        'gemini-1.5-flash-latest',
-        'gemini-1.5-pro',
-        'gemini-1.5-pro-latest',
-        'gemini-pro',
-        'models/gemini-1.5-flash',
-        'models/gemini-1.5-flash-latest',
-        'models/gemini-pro'
+        'models/gemini-1.5-flash'
     ]
 
     for model_name in model_names:

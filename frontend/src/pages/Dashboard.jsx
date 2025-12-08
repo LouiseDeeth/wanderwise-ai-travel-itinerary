@@ -186,6 +186,7 @@ const Dashboard = ({ currency }) => {
           {weather && (
             <div className="weather-info" style={{ 
               background: 'var(--card-bg)', 
+              color: 'var(--text-color)',
               padding: '1rem', 
               borderRadius: '8px', 
               marginBottom: '1rem',

@@ -28,8 +28,8 @@ if ! command_exists npm; then
 fi
 
 # Check if .env exists
-if [ ! -f "backend/.env" ]; then
-    echo -e "${YELLOW}⚠️  Warning: backend/.env not found${NC}"
+if [ ! -f ".env" ]; then
+    echo -e "${YELLOW}⚠️  Warning: .env not found in root${NC}"
     echo "Create it with your Supabase and API keys"
 fi
 
@@ -109,28 +109,3 @@ echo "🛑 To stop servers:"
 echo "   pkill -f 'uvicorn|vite'"
 echo "   # Or: kill $BACKEND_PID $FRONTEND_PID"
 echo ""
-```
-
-Save this as `start.sh` and run it!
-
----
-
-## 🎯 Testing Your App
-
-Once running, test these URLs:
-
-1. **Frontend Homepage**
-```
-   http://localhost:5173
-```
-   Should show your dashboard form
-
-2. **Backend Health Check**
-```
-   http://localhost:8000
-```
-   Should return: `{"message": "WanderWise API is running"}`
-
-3. **API Documentation**
-```
-   http://localhost:8000/docs

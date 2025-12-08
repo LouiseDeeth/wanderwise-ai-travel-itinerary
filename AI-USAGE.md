@@ -20,7 +20,8 @@ List all AI tools you used during development. For each tool, briefly describe h
 **Your Tools:**
 - **GitHub Copilot** - Used as the primary coding assistant for generating boilerplate code (FastAPI/React), debugging errors (CORS, port binding), and refactoring code structure.
 - **Google Gemini API** - Integrated into the application as the core intelligence engine to generate personalized travel itineraries based on user prompts.
-- **ChatGPT (Simulated)** - Used for initial brainstorming of the project architecture and understanding the requirements for a RAG-based travel planner.
+- **Claude (Anthropic)** - Used for complex problem solving and architectural advice. Specifically used to implement the Model Context Protocol (MCP) server and verify the connection with the Claude Desktop environment.
+- **ChatGPT** - Used for initial brainstorming of the project architecture and understanding the requirements for a RAG-based travel planner. Also used to generate the initial seed data for the `knowledge_base.json` file, creating structured travel tips and 'hidden gems' to populate the RAG system.
 
 ---
 

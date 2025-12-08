@@ -22,10 +22,74 @@
 - **AI-Generated Itineraries**: Custom travel plans powered by Google Gemini AI
 - **RAG Integration**: Retrieval-Augmented Generation using local travel knowledge base for enhanced recommendations
 - **Multi-Currency Support**: Choose from USD, EUR, GBP, JPY, AUD, CAD
-- **Theme Customization**: 10 visual themes to personalize the app experience
+- **Theme Customization**: 9 visual themes to personalize the app experience
 - **Saved Trips**: View, manage, and delete your saved itineraries
 - **Supabase Integration**: Cloud database for persistent storage of trips
 - **Responsive Design**: Works on desktop and mobile devices
+
+---
+
+## 📸 UI Showcase
+
+Below are screenshots demonstrating the core features and UI of the WanderWise application.
+
+---
+
+### 🔐 Sign In Page
+A clean and modern login screen with branding and gradient background.
+
+![Sign In](./screenshots/signin.png)
+
+---
+
+### 🧭 Dashboard – Itinerary Generator
+Users enter destination, dates, budget, interests, and travel style.  
+This screen sends a request to the AI backend to generate a personalised itinerary.
+
+![Dashboard](./screenshots/dashboard.png)
+
+---
+
+### 🌤️ Live Weather + AI-Generated Itinerary
+Displays:
+- Live weather updates (emoji changes dynamically based on conditions)
+- AI-generated day-by-day travel itinerary
+- Local tips provided through the RAG system
+
+![Itinerary](./screenshots/itinerary.png)
+
+---
+
+### 💼 My Trips – Saved Itineraries
+Users can view previously generated itineraries stored in Supabase.  
+Trips can also be deleted via the UI.
+
+![My Trips](./screenshots/mytrips.png)
+
+---
+
+### 🎨 Theme Selection Page
+Nine beautiful colour themes allow full visual customization of the app.
+
+![Themes](./screenshots/themes.png)
+
+---
+
+### 💱 Currency Settings
+Users can select from multiple currencies (USD, EUR, GBP, JPY, AUD, CAD).  
+The active currency is visually highlighted.
+
+![Currency](./screenshots/currency.png)
+
+---
+
+### 📄 Trip Detail View
+Displays the full itinerary with:
+- Estimated costs  
+- Weather summary  
+- Daily schedule breakdown  
+
+![Trip Detail](./screenshots/tripdetail.png)
 
 ---
 
@@ -98,17 +162,22 @@ npm run dev
 │   ├── itinerary_service.py # AI itinerary generation logic
 │   ├── rag_service.py       # RAG context retrieval
 │   ├── db_service.py        # Supabase database operations
+│   ├── weather_service.py   # Weather API integration
+│   ├── mcp_server.py        # MCP Server implementation
 │   ├── data/
 │   │   └── knowledge_base.json  # RAG knowledge base
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx          # Main app with routing & state
+│   │   ├── Auth.jsx         # Authentication wrapper
+│   │   ├── supabaseClient.js # Supabase client config
 │   │   ├── pages/
 │   │   │   ├── Dashboard.jsx    # Itinerary generation form
 │   │   │   ├── MyTrips.jsx      # Saved trips display
 │   │   │   ├── ThemePage.jsx    # Theme selection
-│   │   │   └── CurrencyPage.jsx # Currency selection
+│   │   │   ├── CurrencyPage.jsx # Currency selection
+│   │   │   └── SignIn.jsx       # Login page
 │   │   ├── components/
 │   │   │   └── Header.jsx   # Navigation header
 │   │   └── assets/          # Images and logos
@@ -129,7 +198,7 @@ npm run dev
 ### Pages Overview
 1. **Dashboard** (`/`) - Main page with itinerary generation form
 2. **My Trips** (`/my-trips`) - View and manage saved itineraries
-3. **Themes** (`/themes`) - Select from 10 color themes
+3. **Themes** (`/themes`) - Select from 9 color themes
 4. **Currency** (`/currency`) - Choose preferred currency
 
 ---
@@ -151,7 +220,7 @@ npm run dev
 
 ## ⭐ Features Above and Beyond
 
-- **10 Custom Themes**: Users can personalize the app's appearance with themes like "Neon Tokyo", "Nordic Clean", "Midnight Express"
+- **9 Custom Themes**: Users can personalize the app's appearance with themes like "Neon Tokyo", "Nordic Clean", "Midnight Express"
 - **Multi-Currency Support**: 6 different currencies with symbols
 - **Responsive Mobile Design**: Works on phones using developer tools mobile view
 - **Quick Start Script**: `./start.sh` for easy development setup

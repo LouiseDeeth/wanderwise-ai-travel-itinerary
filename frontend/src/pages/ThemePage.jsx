@@ -11,10 +11,8 @@
  * - Persists theme selection to localStorage
  */
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 
 const ThemePage = ({ currentTheme, onThemeChange }) => {
-  const navigate = useNavigate();
   
   /**
    * Theme definitions matching CSS variables in index.css
@@ -26,9 +24,9 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
       name: 'Global Horizon',
       description: 'Professional yet inspiring. Sky Blue & Amber.',
       colors: {
-        primary: '#0EA5E9',
-        secondary: '#F59E0B',
-        accent: '#10B981'
+        primary: '#F8FAFC', // Background
+        secondary: '#0EA5E9', // Primary
+        accent: '#F59E0B' // Secondary
       }
     },
     {
@@ -36,9 +34,9 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
       name: 'Aegean Breeze',
       description: 'Vacation-focused, relaxed. Ocean Blue & Cyan.',
       colors: {
-        primary: '#2563EB',
-        secondary: '#0891B2',
-        accent: '#EAB308'
+        primary: '#FEFCE8', // Background
+        secondary: '#2563EB', // Primary
+        accent: '#0891B2' // Secondary
       }
     },
     {
@@ -46,9 +44,9 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
       name: 'Wilderness Echo',
       description: 'Eco-tourism, adventure focus. Forest Green & Rust.',
       colors: {
-        primary: '#059669',
-        secondary: '#D97706',
-        accent: '#0284C7'
+        primary: '#F5F5F4', // Background
+        secondary: '#059669', // Primary
+        accent: '#D97706' // Secondary
       }
     },
     {
@@ -56,9 +54,9 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
       name: 'Opulent Voyage',
       description: 'High-end, sophisticated. Deep Purple & Pink.',
       colors: {
-        primary: '#7C3AED',
-        secondary: '#EC4899',
-        accent: '#F59E0B'
+        primary: '#FAFAF9', // Background
+        secondary: '#7C3AED', // Primary
+        accent: '#EC4899' // Secondary
       }
     },
     {
@@ -66,29 +64,20 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
       name: 'Digital Nomad',
       description: 'Tech-savvy, modern. Blue & Teal.',
       colors: {
-        primary: '#1A73E8',
-        secondary: '#00C2A8',
-        accent: '#A7C6FF'
+        primary: '#F8FAFC', // Background
+        secondary: '#1A73E8', // Primary
+        accent: '#00C2A8' // Secondary
       }
     },
-    {
-      id: 'sunset',
-      name: 'Solar Flare',
-      description: 'Feels adventurous and friendly.',
-      colors: {
-        primary: '#FF6F61',
-        secondary: '#7A4FFF',
-        accent: '#FFCB42'
-      }
-    },
+
     {
       id: 'nature',
       name: 'Serengeti Plains',
       description: 'Great for eco-travel, outdoor exploration.',
       colors: {
-        primary: '#1E5A3C',
-        secondary: '#0284C7',
-        accent: '#10B981'
+        primary: '#FAF8F3', // Background
+        secondary: '#1E5A3C', // Primary
+        accent: '#0284C7' // Secondary
       }
     },
     {
@@ -96,9 +85,9 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
       name: 'Neon Tokyo',
       description: 'Intelligent, clean, and modern.',
       colors: {
-        primary: '#6C63FF',
-        secondary: '#38B6FF',
-        accent: '#3A3D98'
+        primary: '#F4F4F4', // Background
+        secondary: '#6C63FF', // Primary
+        accent: '#38B6FF' // Secondary
       }
     },
     {
@@ -106,9 +95,9 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
       name: 'Nordic Clean',
       description: 'Clean UI, super tidy for itinerary cards and lists.',
       colors: {
-        primary: '#3B82F6',
-        secondary: '#F59E0B',
-        accent: '#4D4D4D'
+        primary: '#EDEDED', // Background
+        secondary: '#3B82F6', // Primary
+        accent: '#F59E0B' // Secondary
       }
     },
     {
@@ -116,80 +105,45 @@ const ThemePage = ({ currentTheme, onThemeChange }) => {
       name: 'Midnight Express',
       description: 'Dark mode for night owls.',
       colors: {
-        primary: '#38BDF8',
-        secondary: '#FB923C',
-        accent: '#34D399'
+        primary: '#0F172A', // Dark Background
+        secondary: '#38BDF8', // Bright Sky Blue
+        accent: '#FB923C' // Bright Orange
       }
     }
   ];
 
-  const handleThemeClick = (themeId) => {
-    onThemeChange(themeId);
-  };
-
   return (
-    <div className="theme-page-container">
-      {/* Header Section */}
-      <div className="theme-header">
-        <button className="back-btn" onClick={() => navigate('/')}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M19 12H5M12 19l-7-7 7-7"/>
-          </svg>
-          <span>Back</span>
-        </button>
-        <h1 className="theme-page-title">Choose Your Theme</h1>
-        <div className="header-spacer"></div>
-      </div>
-
-      {/* Subtitle */}
-      <p className="theme-subtitle">
-        Customize WanderWise to match your style. {themes.length} unique themes available.
-      </p>
-
-      {/* Theme Grid */}
-      <div className="theme-grid">
-        {themes.map((theme) => (
-          <div
-            key={theme.id}
-            className={`theme-card ${currentTheme === theme.id ? 'active' : ''}`}
-            onClick={() => handleThemeClick(theme.id)}
-          >
-            {/* Color Preview Bars */}
-            <div className="color-preview">
-              <div className="color-bar">
-                <div 
-                  className="color-swatch" 
-                  style={{ background: theme.colors.primary }}
-                  title="Primary color"
-                ></div>
-                <div 
-                  className="color-swatch" 
-                  style={{ background: theme.colors.secondary }}
-                  title="Secondary color"
-                ></div>
-                <div 
-                  className="color-swatch" 
-                  style={{ background: theme.colors.accent }}
-                  title="Accent color"
-                ></div>
+    <div className="currency-wrapper">
+      <div className="currency-container">
+        <h1 className="page-title">Theme Settings</h1>
+        
+        <div className="currency-card">
+          <h2>Select Theme</h2>
+          <p>Customize the look and feel of your journey.</p>
+          
+          <div className="currency-grid">
+            {themes.map((theme) => (
+              <div 
+                key={theme.id}
+                onClick={() => onThemeChange(theme.id)}
+                className={`currency-tile ${currentTheme === theme.id ? 'active' : ''}`}
+              >
+                <div style={{ display: 'flex', justifyContent: 'center', gap: '5px', marginBottom: '0.5rem' }}>
+                  <div style={{ width: '15px', height: '15px', borderRadius: '50%', background: theme.colors.primary }}></div>
+                  <div style={{ width: '15px', height: '15px', borderRadius: '50%', background: theme.colors.secondary }}></div>
+                  <div style={{ width: '15px', height: '15px', borderRadius: '50%', background: theme.colors.accent }}></div>
+                </div>
+                <h3 style={{ color: 'white', fontSize: '0.9rem', margin: '0.2rem 0', fontWeight: 'bold' }}>{theme.name}</h3>
+                <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.65rem', margin: '0', lineHeight: '1.2' }}>
+                  {theme.description}
+                </p>
+                {currentTheme === theme.id && (
+                  <span style={{ color: '#6ee7b7', fontWeight: 'bold', display: 'block', marginTop: '0.3rem', fontSize: '0.7rem' }}>Active</span>
+                )}
               </div>
-            </div>
-
-            {/* Theme Info */}
-            <h3 className="theme-name">{theme.name}</h3>
-            <p className="theme-description">{theme.description}</p>
-
-            {/* Active Badge */}
-            {currentTheme === theme.id && (
-              <div className="active-badge">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-                </svg>
-                Active
-              </div>
-            )}
+            ))}
           </div>
-        ))}
+        </div>
       </div>
     </div>
   );

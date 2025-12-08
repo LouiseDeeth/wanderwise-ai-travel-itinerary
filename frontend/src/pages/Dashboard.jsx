@@ -17,6 +17,21 @@
  */
 import React, { useState } from 'react'
 
+const getWeatherEmoji = (weatherText) => {
+  if (!weatherText) return "🌍";
+  const text = weatherText.toLowerCase();
+
+  if (text.includes("sun") || text.includes("clear")) return "☀️";
+  if (text.includes("cloud")) return "☁️";
+  if (text.includes("partly")) return "🌤️";
+  if (text.includes("rain") || text.includes("shower")) return "🌧️";
+  if (text.includes("storm") || text.includes("thunder")) return "⛈️";
+  if (text.includes("snow")) return "❄️";
+  if (text.includes("fog") || text.includes("mist")) return "🌫️";
+
+  return "🌍"; // fallback icon
+};
+
 const Dashboard = ({ currency }) => {
   /**
    * Form state - stores user's travel preferences
@@ -184,15 +199,12 @@ const Dashboard = ({ currency }) => {
         <div className="result">
           <h2>{itinerary.trip_title}</h2>
           {weather && (
-            <div className="weather-info" style={{ 
-              background: 'var(--card-bg)', 
-              color: 'var(--text-color)',
-              padding: '1rem', 
-              borderRadius: '8px', 
-              marginBottom: '1rem',
-              border: '1px solid var(--primary-color)'
-            }}>
-              <strong>🌤️ Live Weather Update:</strong> {weather}
+            <div className="weather-card">
+              <div className="weather-header">
+                <span className="weather-icon">{getWeatherEmoji(weather)}</span>
+                <span className="weather-title">Live Weather Update</span>
+              </div>
+              <p className="weather-body">{weather}</p>
             </div>
           )}
           <p><strong>Total Estimated Cost:</strong> {itinerary.total_estimated_cost}</p>

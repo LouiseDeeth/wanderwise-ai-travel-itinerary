@@ -119,9 +119,24 @@
 .form-group textarea:focus {
   outline: none;
   border-color: rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(6, 78, 59, 0.95);
   box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
   transform: translateY(-2px);
+}
+
+/* Override browser autofill styles */
+.form-group input:-webkit-autofill,
+.form-group input:-webkit-autofill:hover, 
+.form-group input:-webkit-autofill:focus, 
+.form-group textarea:-webkit-autofill,
+.form-group textarea:-webkit-autofill:hover,
+.form-group textarea:-webkit-autofill:focus,
+.form-group select:-webkit-autofill,
+.form-group select:-webkit-autofill:hover,
+.form-group select:-webkit-autofill:focus {
+  -webkit-text-fill-color: white;
+  -webkit-box-shadow: 0 0 0px 1000px #064e3b inset;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 .form-group select option {
@@ -195,11 +210,14 @@ button:hover {
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-left: 4px solid rgba(255, 255, 255, 0.5);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
 }
 
 .day-card h3 {
+  background: rgba(0, 0, 0, 0.2);
+  margin: -1.5rem -1.5rem 1rem -1.5rem;
+  padding: 1rem 1.5rem;
   color: white;
-  margin-top: 0;
   font-size: 1.5rem;
   text-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
@@ -385,6 +403,7 @@ button:hover {
     repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0px, transparent 1px, transparent 40px),
     repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0px, transparent 1px, transparent 40px);
   animation: meshMove 30s linear infinite;
+  pointer-events: none;
 }
 
 @keyframes meshMove {
@@ -396,7 +415,7 @@ button:hover {
 .floating-elements {
   position: absolute;
   inset: 0;
-  overflow: hidden;
+  overflow: visible;
   pointer-events: none;
 }
 
@@ -446,7 +465,7 @@ button:hover {
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 24px;
   padding: 3rem 2rem;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
   z-index: 1;
   position: relative;
   color: white;
@@ -478,7 +497,7 @@ button:hover {
 .glass-card .tagline {
   color: rgba(255, 255, 255, 0.9);
   font-style: italic;
-  font-size: 1.1rem;
+  font-size: 1rem;
   margin-bottom: 0;
   text-shadow: none;
   font-weight: 400;
@@ -958,6 +977,8 @@ button:hover {
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
   margin-top: 0.5rem;
+  position: relative;
+  z-index: 5;
 }
 
 .exchange-row {
@@ -1017,6 +1038,86 @@ button:hover {
 /* Make page titles white in dark mode */
 [data-theme="dark"] .page-title {
   color: white;
+}
+
+
+
+
+
+/* =========================================
+   Enhanced Trip Card Styles
+   ========================================= */
+.enhanced-trip-card {
+  position: relative;
+  padding: 1rem 0.5rem;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  
+  /* Glassmorphism & Gradient */
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  
+  /* Shadow */
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  
+  /* Transition */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  text-align: center;
+}
+
+.enhanced-trip-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)) !important;
+  z-index: 100;
+}
+
+/* =========================================
+   Weather Card Styles
+   ========================================= */
+.weather-card {
+  background: #ffffff;
+  padding: 18px 20px;
+  border-radius: 16px;
+  max-width: 300px;
+  margin: 0 auto 1rem auto; /* centers the card and adds bottom margin */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center; /* centers the header + body */
+  color: #444;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: center; /* centers emoji + title horizontally */
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.weather-icon {
+  font-size: 1.4rem;
+}
+
+.weather-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: #333;
+}
+
+.weather-body {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #444;
+  line-height: 1.5;
 }
 
 

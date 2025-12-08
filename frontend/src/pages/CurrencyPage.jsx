@@ -20,6 +20,23 @@ import React, { useState } from 'react';
 const CurrencyPage = ({ currentCurrency, onCurrencyChange }) => {
   const [fromCurrency, setFromCurrency] = useState('USD');
   const [toCurrency, setToCurrency] = useState('EUR');
+  const [rate, setRate] = useState(null);
+  const [loading, setLoading] = useState(false);
+  
+  const fetchRate = async () => {
+    setLoading(true);
+    setRate(null);
+    try {
+      const response = await fetch(`/api/exchange-rate?base=${fromCurrency}&target=${toCurrency}`);
+      const data = await response.json();
+      setRate(data.rate);
+    } catch (error) {
+      console.error('Error fetching rate:', error);
+      setRate('Error');
+    } finally {
+      setLoading(false);
+    }
+  };
   
   const currencies = [
     { id: 'USD', name: 'US Dollar', symbol: '$' },
@@ -123,9 +140,23 @@ const CurrencyPage = ({ currentCurrency, onCurrencyChange }) => {
             </select>
           </div>
 
-          <button className="exchange-btn">
-            Get Current Rate
+          <button 
+            className="exchange-btn"
+            onClick={fetchRate}
+            disabled={loading}
+            style={{ opacity: loading ? 0.7 : 1 }}
+          >
+            {loading ? 'Fetching...' : 'Get Current Rate'}
           </button>
+
+          {rate && (
+            <div style={{ marginTop: '1rem', padding: '0.8rem', background: 'rgba(255,255,255,0.1)', borderRadius: '8px' }}>
+              <p style={{ margin: 0, fontSize: '0.9rem', opacity: 0.8 }}>Exchange Rate</p>
+              <p style={{ margin: '0.2rem 0 0 0', fontSize: '1.2rem', fontWeight: 'bold' }}>
+                {rate}
+              </p>
+            </div>
+          )}
         </div>
 
       </div>

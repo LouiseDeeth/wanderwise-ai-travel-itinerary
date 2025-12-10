@@ -100,6 +100,14 @@ def retrieve_context(destination: str, interests: List[str]) -> str:
             elif any(interest in entry['content'].lower() for interest in interests_lower):
                  relevant_tips.append(f"- {entry['content']}")
 
+    print(f"[RAG] Found {len(relevant_tips)} relevant tips.")
+
+    # Show only a preview so logs aren't too long
+    if relevant_tips:
+        print("[RAG] Sample retrieved tips:")
+        for tip in relevant_tips[:3]:
+            print("   ", tip)
+
     if not relevant_tips:
         return ""
     

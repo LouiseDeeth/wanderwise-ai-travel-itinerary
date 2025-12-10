@@ -15,11 +15,13 @@ This document provides comprehensive documentation of all AI-assisted programmin
 
 ## 1. AI Tools Used
 
-List all AI tools you used during development. For each tool, briefly describe how you used it.
+**How AI Guided the Start of the Project**
 
-**Your Tools:**
+Before writing any code, I used ChatGPT, Claude, and Gemini to analyse the module brief and propose suitable architectures. Their guidance helped me choose FastAPI, React/Vite, Supabase, and RAG as the core technology stack. Using AI at the planning stage prevented major redesigns later and allowed me to begin development with a clear architecture and file structure.
+
+**AI Tools Used During Development:**
 - **GitHub Copilot** - Used as the primary coding assistant for generating boilerplate code (FastAPI/React), debugging errors (CORS, port binding), and refactoring code structure.
-- **Google Gemini API** - Integrated into the application as the core intelligence engine to generate personalized travel itineraries based on user prompts.
+- **Google Gemini API** - Integrated into the application as the core intelligence engine to generate personalised travel itineraries based on user prompts.
 - **Claude (Anthropic)** - Used for complex problem solving and architectural advice. Specifically used to implement the Model Context Protocol (MCP) server and verify the connection with the Claude Desktop environment.
 - **ChatGPT** - Used for initial brainstorming of the project architecture and understanding the requirements for a RAG-based travel planner. Also used to generate the initial seed data for the `knowledge_base.json` file, creating structured travel tips and 'hidden gems' to populate the RAG system.
 
@@ -27,57 +29,37 @@ List all AI tools you used during development. For each tool, briefly describe h
 
 ## 2. Prompting Techniques Applied
 
-Document the specific AI prompting techniques you learned and applied during development.
-
-### Techniques Used:
+Throughout the development of the project, I applied several AI prompting techniques introduced in the module. These techniques were essential for refining outputs, improving code quality, and ensuring that the AI-generated responses aligned with the project requirements.
 
 #### Few-Shot Learning
-Describe how you provided examples to the AI to get better results.
-
-**Example:**
-```
-In the `itinerary_service.py`, while I didn't use explicit few-shot examples in the final prompt, 
-during testing I provided the AI with examples of the desired JSON output format to ensure 
-it strictly adhered to the schema required by the frontend.
-```
+During testing of the itinerary generation logic, I provided AI models with small examples of the JSON structure that the frontend required. While the final prompt no longer needed explicit examples, these early few-shot prompts helped guide the model toward producing consistent, valid JSON outputs. This significantly reduced parsing errors when integrating Gemini with the frontend.
 
 #### Chain-of-Thought Prompting
-Explain how you broke down complex problems into steps.
+To break down complex problems, I used step-by-step prompts that instructed the AI to work through the logic in phases. For example, when scaffolding the full-stack architecture, I prompted the AI to think through:
 
-**Example:**
-```
-When building the application, I broke the request down into distinct phases:
-1. "Initialize the project structure with backend and frontend directories."
-2. "Set up Python backend with virtual environment."
-3. "Initialize React frontend."
-4. "Implement the AI integration."
-This allowed Copilot to focus on one context at a time, reducing errors.
-```
+1. Creating the backend and frontend folder structure
+2. Setting up FastAPI with virtual environments
+3. Initializing the React/Vite frontend
+4. Implementing AI and RAG features
+   
+This helped Copilot and ChatGPT avoid confusion and ensured that each part of the system was generated in a logical order.
 
 #### Prompt Refinement Iterations
-Describe how you improved your prompts based on initial results.
+Many prompts required refinement before producing usable results. For itinerary generation, the initial prompt was simple (“Create a travel itinerary for Paris”), but this produced unstructured, conversational output. Through refinement, I updated the prompt to include:
 
-**Example:**
-```
-Initial prompt to Gemini: "Create a travel itinerary for Paris."
-Refined prompt: "Create a {duration}-day travel itinerary for a trip to {destination}. 
-Budget: {budget}. Interests: {interests}. Return the response in strict JSON format 
-matching this structure: {...}"
-This refinement was crucial for parsing the response in the application.
-```
+- Duration
+- Budget
+- Interests
+- A strict JSON schema
+  
+This ensured the AI returned structured data that the frontend could parse, which eliminated formatting issues and made the itinerary generation reliable.
 
 #### Context-Aware Prompting
-Explain how you provided relevant context to get better responses.
-
-**Example:**
-```
-In the RAG implementation, I injected specific local travel tips from `knowledge_base.json` 
-directly into the system prompt. This gave the AI "context" about hidden gems that it 
-might not have prioritized otherwise, making the itinerary more unique.
-```
+When implementing RAG, I added specific travel tips from the knowledge_base.json file directly into the prompt. This additional context allowed the AI to generate itineraries that felt more personalised and location-aware, incorporating “hidden gems” rather than generic travel advice. Providing relevant context upfront consistently improved the quality and usefulness of AI-generated content.
 
 #### Other Techniques
-**Role Prompting**: I implicitly assigned the AI the role of a "Travel Agent" by asking it to consider budget, interests, and travel style, ensuring the tone and content were appropriate.
+**Role Prompting**: 
+In several prompts, I assigned the model the role of an expert travel agent. This helped shape the tone, structure, and level of detail in the itineraries. Asking the AI to “act as a travel planner” produced more coherent day-by-day schedules and more realistic travel advice.
 
 ---
 
@@ -89,101 +71,109 @@ might not have prioritized otherwise, making the itinerary more unique.
 
 ---
 
-### Option A: MCP (Model Context Protocol) Implementation
-
-**⚠️ Only complete this section if you implemented MCP**
+### MCP (Model Context Protocol) Implementation
 
 **1. What MCP Server did you use?**
 I built a custom MCP server using the `mcp` Python SDK (FastMCP).
 
 **2. How did you use it?**
-I created a server (`backend/mcp_server.py`) that exposes three powerful tools:
-1.  `get_travel_tips`: Accesses my application's unique RAG knowledge base.
-2.  `get_weather_forecast`: Fetches real-time weather data for any city.
-3.  `get_exchange_rate`: Retrieves live currency exchange rates.
+The server (`backend/mcp_server.py`) exposes three tools:
+1.  `get_travel_tips`- retrieves RAG-enhanced travel knowledge
+2.  `get_weather_forecast` - fetches live weather data via wttr.in
+3.  `get_exchange_rate` - retrieves currency exchange rates via open.er-api.com
+
+ These tools can be discovered and executed by MCP-compatible clients such as Claude Desktop.
 
 **3. Why is this useful?**
-This allows any MCP-compliant AI agent (like Claude Desktop or an IDE assistant) to connect to my running application and query its curated travel data directly, as well as get live environmental data to help plan trips (e.g., checking if it's raining in Paris or what the EUR/USD rate is).
+This allows AI agents to access real application data in real time, enabling tasks such as:
+
+- Asking an AI assistant for personalised travel tips
+- Checking weather conditions for any destination
+- Retrieving exchange rates dynamically
+- Debugging backend behaviour interactively
+
+Although not exposed in the frontend UI, MCP enhances the application by enabling intelligent external tooling.
 
 **4. Implementation Details:**
 - **File:** `backend/mcp_server.py`
 - **Tools:** `get_travel_tips`, `get_weather_forecast`, `get_exchange_rate`
-- **Function:** Wraps RAG logic and external APIs (wttr.in, open.er-api.com) to serve them over the Model Context Protocol.
+- **Purpose:** Wraps external APIs and internal RAG logic and exposes them via MCP
+
+Screenshots / Evidence
+
+Screenshots demonstrating MCP tool discovery and execution in Claude Desktop are included in the screenshots/ folder.
 
 ---
 
 ### Option B: RAG (Retrieval-Augmented Generation) Implementation
 
-**⚠️ Only complete this section if you implemented RAG**
+I implemented a lightweight JSON-based RAG system rather than a full vector DB. This keeps the project simple, portable, and suitable for Codespaces where persistent storage and background services are limited.
 
-#### RAG Implementation Approach
-Describe your technical implementation:
-- What vector database or search technology did you use? (e.g., ChromaDB, FAISS, Pinecone)
-- How did you chunk and embed your documents?
-- What embedding model did you use? (e.g., OpenAI embeddings, sentence-transformers)
+I used a structured `knowledge_base.json` containing destination-specific tips. The RAG retrieval (in `rag_service.py`) performs keyword matchingbased on the user’s destination and interests, returning relevant context that is injected into the Gemini prompt.
 
-**My Implementation:**
-```
-I implemented a lightweight, JSON-based RAG system suitable for a prototype. 
-Instead of a heavy vector database, I used a structured `knowledge_base.json` file 
-containing travel tips keyed by destination. The retrieval logic (`rag_service.py`) 
-performs keyword matching against the user's destination and interests to fetch 
-relevant "chunks" of text (tips) and injects them into the Gemini prompt context.
-```
+#### How RAG Is Used in the App
 
-#### How I Used RAG
+RAG is used to add unique, location-specific knowledge to itineraries.
 
-**Choose one:**
+Gemini receives both the user inputs and the retrieved tips, allowing it to:
 
-**☑ In My App:**
-Explain how RAG provides features to your users:
-- What knowledge base do users query?
-- How does RAG improve the user experience?
-- What kind of questions can users ask?
+- Recommend hidden gems
+- Prioritise attractions based on interests
+- Produce more realistic, personalised itineraries
 
 **Example:**
 ```
-The app uses RAG to enhance standard AI generation with curated "local secrets." 
-When a user asks for a trip to "Paris" with an interest in "food," the system 
-retrieves specific food-related tips for Paris from our local database (e.g., 
-"Visit Le Marais for falafel") and instructs Gemini to incorporate these specific 
-suggestions into the generated day-by-day plan. This makes the itinerary feel 
-more bespoke and less generic.
+If a user chooses "Paris" and selects "food", RAG retrieves Paris-specific
+culinary tips (e.g., Le Marais falafel street, must-try patisseries) to
+enhance the generated schedule.
+
 ```
 
 #### Knowledge Base Details
-- **Size:** Small curated dataset (JSON)
-- **Content Type:** Travel tips and hidden gems for major cities (Paris, Tokyo, London, Rome)
+- **Format:** JSON
+- **Destinations:** Paris, Tokyo, London, Rome
+  **Type:** Tips, local highlights, cultural notes
 - **Update Frequency:** Static file, easily extensible
 
 #### Technical Implementation
 ```python
-# backend/rag_service.py
-
-import json
-import os
-
-def load_knowledge_base():
-    base_path = os.path.dirname(os.path.abspath(__file__))
-    file_path = os.path.join(base_path, "data", "knowledge_base.json")
-    with open(file_path, "r") as f:
-        return json.load(f)
-
-def retrieve_context(destination: str, interests: list[str]) -> str:
+def retrieve_context(destination, interests):
     kb = load_knowledge_base()
     context = []
-    
-    # Simple keyword matching retrieval
     dest_data = kb.get(destination.lower())
     if dest_data:
-        # ... logic to filter tips by interest ...
+        # filtering by interest happens here
         pass
-        
     return "\n".join(context)
 ```
 
-#### Screenshots/Evidence
-*(Please refer to the `backend/rag_service.py` and `backend/data/knowledge_base.json` files in the repository)*
+#### RAG Evidence (Screenshots)
+
+**Screenshot 1 – RAG successfully retrieving local context**
+
+This screenshot shows my RAG retrieval system finding 3 relevant Paris travel tips and injecting them into the AI prompt. It demonstrates:
+
+- Working JSON-based knowledge base
+- Matching against destination + interests
+- Correct formatting of retrieved context
+- End-to-end AI pipeline (RAG → Gemini) functioning normally
+
+![RAG Retrieval Screenshot](./screenshots/rag_retrieval.png)
+
+**Screenshot 2 – Knowledge Base Used for RAG**
+
+This screenshot shows part of the knowledge_base.json file used by my RAG system.
+It contains curated travel tips for destinations such as Paris, London, Tokyo, and Rome.
+
+Each entry has:
+
+- destination
+- category (e.g., food, history, nature)
+- content (the actual tip)
+
+This dataset is used to enhance AI-generated itineraries with local knowledge.
+
+![Knowledge Base Screenshot](./screenshots/knowledge_base.png)
 
 ---
 

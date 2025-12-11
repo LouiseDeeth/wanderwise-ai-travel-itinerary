@@ -1,65 +1,27 @@
 # AI-USAGE Documentation
 
-## About This Document
-
-This document provides comprehensive documentation of all AI-assisted programming techniques, tools, and methodologies used throughout the development of this project. It demonstrates proficiency in modern AI-assisted development practices and serves as evidence of thoughtful engagement with AI tools. This documentation is a required component of the AIAP module assessment and should be 2-3 pages in length.
-
-**Complete all relevant sections below to document:**
-- AI tools and techniques used during development
-- Implementation of MCP or RAG (for development or in your app)
-- Effective prompting examples with real code
-- Challenges faced and lessons learned
-- Reflection on AI's impact on your development process
-
----
-
 ## 1. AI Tools Used
 
-**How AI Guided the Start of the Project**
+Before development began, I used ChatGPT, Claude, and Gemini to analyse the project brief and propose a suitable architecture. Their guidance helped define the stack (FastAPI, React/Vite, Supabase, RAG), which prevented redesign later and allowed the project to start with a clear structure.
 
-Before writing any code, I used ChatGPT, Claude, and Gemini to analyse the module brief and propose suitable architectures. Their guidance helped me choose FastAPI, React/Vite, Supabase, and RAG as the core technology stack. Using AI at the planning stage prevented major redesigns later and allowed me to begin development with a clear architecture and file structure.
-
-**AI Tools Used During Development:**
-- **GitHub Copilot** - Used as the primary coding assistant for generating boilerplate code (FastAPI/React), debugging errors (CORS, port binding), and refactoring code structure.
-- **Google Gemini API** - Integrated into the application as the core intelligence engine to generate personalised travel itineraries based on user prompts.
-- **Claude (Anthropic)** - Used for complex problem solving and architectural advice. Specifically used to implement the Model Context Protocol (MCP) server and verify the connection with the Claude Desktop environment.
-- **ChatGPT** - Used for initial brainstorming of the project architecture and understanding the requirements for a RAG-based travel planner. Also used to generate the initial seed data for the `knowledge_base.json` file, creating structured travel tips and 'hidden gems' to populate the RAG system.
+- **GitHub Copilot** - Primary coding assistant for boilerplate code (FastAPI/React), debugging (CORS, port binding), and code refactoring
+- **Google Gemini API** - Core AI model generating itineraries enhanced with RAG context.
+- **Claude (Anthropic)** - Helped with complex reasoning, architectural choices, and implementing the MCP server.
+- **ChatGPT** - Used for early planning, debugging, and generating initial travel tips for the RAG knowledge base.
 
 ---
 
 ## 2. Prompting Techniques Applied
 
-Throughout the development of the project, I applied several AI prompting techniques introduced in the module. These techniques were essential for refining outputs, improving code quality, and ensuring that the AI-generated responses aligned with the project requirements.
+**Few-Shot Learning:** Provided example JSON outputs during early testing so the AI learned to produce valid, structured itinerary data. This reduced frontend parsing errors.
 
-#### Few-Shot Learning
-During testing of the itinerary generation logic, I provided AI models with small examples of the JSON structure that the frontend required. While the final prompt no longer needed explicit examples, these early few-shot prompts helped guide the model toward producing consistent, valid JSON outputs. This significantly reduced parsing errors when integrating Gemini with the frontend.
+**Chain-of-Thought Prompting:** Broke complex tasks into steps (e.g., 1. folder structure → 2. FastAPI setup → 3. frontend init → 4. AI integration). This kept Copilot and ChatGPT focused and prevented mixed or confusing output.
 
-#### Chain-of-Thought Prompting
-To break down complex problems, I used step-by-step prompts that instructed the AI to work through the logic in phases. For example, when scaffolding the full-stack architecture, I prompted the AI to think through:
+**Prompt Refinement Iterations:** Started with a simple prompt (“Create a travel itinerary”) but refined it to include duration, budget, interests, and a strict JSON schema. This produced reliable output for the API.
 
-1. Creating the backend and frontend folder structure
-2. Setting up FastAPI with virtual environments
-3. Initializing the React/Vite frontend
-4. Implementing AI and RAG features
-   
-This helped Copilot and ChatGPT avoid confusion and ensured that each part of the system was generated in a logical order.
+**Context-Aware Prompting:** Integrated the RAG system by injecting locally retrieved travel tips into prompts. This produced itineraries that felt personalised rather than generic.
 
-#### Prompt Refinement Iterations
-Many prompts required refinement before producing usable results. For itinerary generation, the initial prompt was simple (“Create a travel itinerary for Paris”), but this produced unstructured, conversational output. Through refinement, I updated the prompt to include:
-
-- Duration
-- Budget
-- Interests
-- A strict JSON schema
-  
-This ensured the AI returned structured data that the frontend could parse, which eliminated formatting issues and made the itinerary generation reliable.
-
-#### Context-Aware Prompting
-When implementing RAG, I added specific travel tips from the knowledge_base.json file directly into the prompt. This additional context allowed the AI to generate itineraries that felt more personalised and location-aware, incorporating “hidden gems” rather than generic travel advice. Providing relevant context upfront consistently improved the quality and usefulness of AI-generated content.
-
-#### Other Techniques
-**Role Prompting**: 
-In several prompts, I assigned the model the role of an expert travel agent. This helped shape the tone, structure, and level of detail in the itineraries. Asking the AI to “act as a travel planner” produced more coherent day-by-day schedules and more realistic travel advice.
+**Role Prompting:** Told the AI to act as an “expert travel planner,” improving tone, recommendations, and day-by-day structure.
 
 ---
 
@@ -73,90 +35,52 @@ In several prompts, I assigned the model the role of an expert travel agent. Thi
 
 ### MCP (Model Context Protocol) Implementation
 
-**1. What MCP Server did you use?**
-I built a custom MCP server using the `mcp` Python SDK (FastMCP).
+**MCP Server Used:** Custom Python MCP server (FastMCP)
 
-**2. How did you use it?**
-The server (`backend/mcp_server.py`) exposes three tools:
+**Tools Exposed:**
 1.  `get_travel_tips`- retrieves RAG-enhanced travel knowledge
 2.  `get_weather_forecast` - fetches live weather data via wttr.in
 3.  `get_exchange_rate` - retrieves currency exchange rates via open.er-api.com
 
  These tools can be discovered and executed by MCP-compatible clients such as Claude Desktop.
 
-**3. Why is this useful?**
-This allows AI agents to access real application data in real time, enabling tasks such as:
+**Why MCP Matters:**
+It allows AI agents to access real data from the app—travel tips, weather, currency—making the system interoperable with external AI tools.
 
-- Asking an AI assistant for personalised travel tips
-- Checking weather conditions for any destination
-- Retrieving exchange rates dynamically
-- Debugging backend behaviour interactively
+**File:** `backend/mcp_server.py`
 
-Although not exposed in the frontend UI, MCP enhances the application by enabling intelligent external tooling.
+#### MCP Implementation Evidence
+**Screenshot 1: Server Startup**
 
-**4. Implementation Details:**
-- **File:** `backend/mcp_server.py`
-- **Tools:** `get_travel_tips`, `get_weather_forecast`, `get_exchange_rate`
-- **Purpose:** Wraps external APIs and internal RAG logic and exposes them via MCP
+![MCP Server Running](./screenshots/mcp-server-running.png)
 
-Screenshots / Evidence
+**Screenshot 2: Tool Implementations**
 
-Screenshots demonstrating MCP tool discovery and execution in Claude Desktop are included in the screenshots/ folder.
+![MCP Tool Implementations](./screenshots/mcp-tool-implementations.png)
 
 ---
 
-### Option B: RAG (Retrieval-Augmented Generation) Implementation
+### RAG (Retrieval-Augmented Generation) Implementation
+Instead of a vector database, I implemented a lightweight JSON-based RAG system that works well in Codespaces.
+`knowledge_base.json` stores curated tips indexed by destination and category.
 
-I implemented a lightweight JSON-based RAG system rather than a full vector DB. This keeps the project simple, portable, and suitable for Codespaces where persistent storage and background services are limited.
+`retrieve_context()` performs:
+- Destination matching
+- Interest-based filtering
+- Keyword extraction
 
-I used a structured `knowledge_base.json` containing destination-specific tips. The RAG retrieval (in `rag_service.py`) performs keyword matchingbased on the user’s destination and interests, returning relevant context that is injected into the Gemini prompt.
+RAG context is injected into the Gemini prompt before generating itineraries.
 
-#### How RAG Is Used in the App
-
-RAG is used to add unique, location-specific knowledge to itineraries.
-
-Gemini receives both the user inputs and the retrieved tips, allowing it to:
+#### How RAG Improves the App
+Users receive itineraries enriched with:
 
 - Recommend hidden gems
 - Prioritise attractions based on interests
 - Produce more realistic, personalised itineraries
 
-**Example:**
-```
-If a user chooses "Paris" and selects "food", RAG retrieves Paris-specific
-culinary tips (e.g., Le Marais falafel street, must-try patisseries) to
-enhance the generated schedule.
-
-```
-
-#### Knowledge Base Details
-- **Format:** JSON
-- **Destinations:** Paris, Tokyo, London, Rome
-  **Type:** Tips, local highlights, cultural notes
-- **Update Frequency:** Static file, easily extensible
-
-#### Technical Implementation
-```python
-def retrieve_context(destination, interests):
-    kb = load_knowledge_base()
-    context = []
-    dest_data = kb.get(destination.lower())
-    if dest_data:
-        # filtering by interest happens here
-        pass
-    return "\n".join(context)
-```
-
 #### RAG Evidence (Screenshots)
 
 **Screenshot 1 – RAG successfully retrieving local context**
-
-This screenshot shows my RAG retrieval system finding 3 relevant Paris travel tips and injecting them into the AI prompt. It demonstrates:
-
-- Working JSON-based knowledge base
-- Matching against destination + interests
-- Correct formatting of retrieved context
-- End-to-end AI pipeline (RAG → Gemini) functioning normally
 
 ![RAG Retrieval Screenshot](./screenshots/rag_retrieval.png)
 
@@ -165,21 +89,11 @@ This screenshot shows my RAG retrieval system finding 3 relevant Paris travel ti
 This screenshot shows part of the knowledge_base.json file used by my RAG system.
 It contains curated travel tips for destinations such as Paris, London, Tokyo, and Rome.
 
-Each entry has:
-
-- destination
-- category (e.g., food, history, nature)
-- content (the actual tip)
-
-This dataset is used to enhance AI-generated itineraries with local knowledge.
-
 ![Knowledge Base Screenshot](./screenshots/knowledge_base.png)
 
 ---
 
 ## 4. Effective Prompts Examples
-
-Provide 3-5 examples of effective prompts that generated useful code or solutions.
 
 ### Example 1: Generating the Itinerary Service
 
@@ -262,49 +176,68 @@ Providing the specific error message ("Failed to fetch") and the environment ("C
 
 ## 5. Challenges and Solutions
 
-### Challenge 1: Frontend-Backend Connectivity in Codespaces
-**Description:** The React frontend could not communicate with the FastAPI backend, resulting in "Connection Refused" errors.
+### Challenge 1: Frontend–Backend Connectivity in Codespaces
+**Description:**  
+The React frontend could not communicate with the FastAPI backend and showed “Connection Refused” / “Failed to fetch” errors. This happened because the app was running inside GitHub Codespaces with containerised services and port forwarding.
 
-**Initial Approach:** Tried using `localhost` in the fetch calls, which failed because the services were running in a containerized environment with specific port forwarding rules.
+**Initial Approach:**  
+I tried calling the backend directly using `http://localhost:8000` from the frontend, assuming it would work the same as a local machine.
 
-**Solution:** Configured a proxy in `vite.config.js` to redirect `/api` requests to the backend port, and updated the Vite server to bind to `0.0.0.0` to allow external access.
+**Solution:**  
+- Configured a proxy in `vite.config.js` to redirect `/api` requests to the backend port  
+- Updated the Vite dev server to bind to `0.0.0.0`  
+- Ensured the correct ports were published in Codespaces  
 
-**Lesson Learned:** In cloud development environments like Codespaces, explicit network binding and proxy configuration are essential for multi-service applications.
+**Lesson Learned:**  
+In cloud environments like Codespaces, you must explicitly configure networking and proxies for multi-service apps. Using `localhost` alone is not enough.
 
 ---
 
 ### Challenge 2: AI Model Availability
-**Description:** The initial implementation used `gemini-pro`, which returned 404 errors, likely due to deprecation or regional availability.
+**Description:**  
+The initial implementation used `gemini-pro`, which started returning 404 errors, most likely due to deprecation or regional availability.
 
-**Initial Approach:** Tried different model names blindly (`gemini-1.5-flash`, etc.).
+**Initial Approach:**  
+I tried swapping in other model names manually (`gemini-1.5-flash`, `gemini-1.5-flash-latest`, etc.), but most of them failed with similar errors.
 
-**Solution:** Used a Python script to query the Gemini API for the list of *currently available* models, identifying `gemini-2.0-flash` as the correct active model version.
+**Solution:**  
+Implemented an auto-discovery system that:
+1. Lists available models on startup using genai.list_models()
+2. Tries multiple model variations automatically
+3. Falls back to enhanced mock data if all models fail
+4. Logs which model succeeds for debugging
 
-**Lesson Learned:** Always verify external API capabilities programmatically rather than relying on potentially outdated documentation.
+This resilient approach ensures the app remains functional even when specific model names change or become unavailable.
+
+**Lesson Learned:**  
+Model names and availability change over time. Instead of guessing, it is better to discover supported models programmatically and update the configuration based on real API responses.
 
 ---
 
 ### Challenge 3: Structured Data from LLMs
-**Description:** The AI would sometimes return Markdown text or conversational filler instead of pure JSON, breaking the frontend parser.
+**Description:**  
+The AI sometimes returned Markdown or conversational text instead of strict JSON, which caused parsing errors in the frontend.
 
-**Initial Approach:** Asked for "JSON format" but didn't specify the schema strictly.
+**Initial Approach:**  
+I only asked the model to “return JSON”, which still produced extra text, comments, or code fences.
 
-**Solution:** Refined the prompt to include a strict JSON schema example and added a parsing logic in Python to strip Markdown code blocks (```json ... ```) before parsing.
+**Solution:**  
+- Refined the prompt to include a strict JSON schema example  
+- Added instructions such as “respond with JSON only, no Markdown or explanations”  
+- Implemented backend logic to strip ```json code fences before calling `json.loads()`  
 
-**Lesson Learned:** LLMs require robust post-processing and very explicit formatting instructions to be reliable parts of a software pipeline.
+**Lesson Learned:**  
+LLMs are naturally verbose and will often include explanations unless you are very explicit. When you need machine-readable output, you must tightly control the prompt and add defensive parsing on the backend.
 
 ---
 
 ## 6. Impact Reflection
 
-### Development Speed
-AI tools drastically accelerated the development of this project. Setting up the boilerplate for a full-stack application (FastAPI + React + Vite) took minutes instead of hours. The ability to generate the Pydantic models and the initial mock service allowed me to visualize the data flow immediately. I estimate that the initial setup and "Hello World" integration were completed 3-4x faster than manual coding.
+**Development Speed:** AI accelerated development 3-4× faster. Full-stack setup (FastAPI + React + Vite) took minutes instead of hours. Copilot auto-generated Pydantic models, mock services, and routing, enabling frontend testing before AI integration was complete.
 
-### Code Quality
-The code quality is generally high, with strong typing (Python type hints), modular design (separation of `itinerary_service`, `rag_service`, `db_service`), and proper environment configuration. The AI suggested using Pydantic for data validation, which prevents many runtime errors. However, I had to manually intervene to fix specific configuration issues (like CORS and host binding) that the AI's generic advice didn't initially catch for this specific environment.
+**Code Quality:** AI improved consistency through strong typing, modular service files, and organized models. However, environment-specific issues (Codespaces networking, model deprecation) required manual debugging, highlighting the need for human oversight.
 
-### Future Projects
-In future projects, I would implement the RAG system with a proper vector database (like ChromaDB) from the start, rather than a JSON file, to allow for semantic search rather than just keyword matching. I would also invest more time in "evals" - creating a test suite to automatically verify that the AI's JSON output matches the expected schema, rather than finding out at runtime. This experience confirmed that AI is a powerful accelerator but requires a "human in the loop" for architectural decisions and debugging environment-specific issues.
+**Future Projects:** Would implement vector database (ChromaDB) for semantic search and automated "evals" for AI output validation. This project demonstrated AI as a powerful accelerator that still requires human judgment for architecture, debugging, and production reliability.
 
 ---
 

@@ -138,6 +138,59 @@ npm run dev
 
 ## 🏗️ Application Architecture
 
+### System Architecture Diagram
+```mermaid
+graph TB
+    subgraph "Frontend (React + Vite)"
+        A[User Interface] --> B[Dashboard]
+        A --> C[My Trips]
+        A --> D[Themes<br/>Client-side only]
+        A --> E[Currency]
+    end
+    
+    subgraph "Backend (FastAPI)"
+        F[API Endpoints] --> G[Itinerary Service]
+        F --> H[RAG Service]
+        F --> I[Weather Service]
+        F --> J[Database Service]
+        
+        G --> K[Gemini API]
+        G --> H
+        H --> L[Knowledge Base JSON]
+        I --> M[wttr.in API]
+        I --> N[Exchange Rate API]
+        J --> O[Supabase]
+        
+        G -.-> J
+    end
+    
+    subgraph "MCP Server"
+        P[MCP Tools] --> H
+        P --> I
+    end
+    
+    B --> F
+    C --> F
+    E --> F
+    
+    B -.-> I
+    
+    style A fill:#0EA5E9
+    style F fill:#10B981
+    style P fill:#F59E0B
+```
+
+**Data Flow:**
+1. User inputs preferences on Dashboard
+2. Frontend sends POST to `/api/generate-itinerary` and parallel GET to `/api/weather/{city}`
+3. Backend retrieves RAG context from knowledge base
+4. Gemini generates itinerary using RAG context + user preferences
+5. Weather data fetched from wttr.in API
+6. Itinerary automatically saved to Supabase database
+7. Results returned and displayed to user
+8. My Trips page fetches saved itineraries from `/api/itineraries`
+9. Currency page gets exchange rates from `/api/exchange-rate`
+
 ### Technology Stack
 | Layer | Technology |
 |-------|------------|

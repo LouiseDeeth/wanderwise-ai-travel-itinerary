@@ -4,9 +4,7 @@
 **Title:** WanderWise - AI Travel Itinerary Builder  
 **Name:** Louise Deeth  
 **Student ID:** G00424657  
-**Link to Screencast:** (Insert link)
-
----
+**Link to Screencast:** https://atlantictu-my.sharepoint.com/:v:/g/personal/g00424657_atu_ie/IQCbQnLXPn3lRKz4awL3aohPASaVuQ9tu3TRCuMGTHf-ubQ
 
 ## 📚 Documentation
 
